@@ -1,0 +1,73 @@
+/* =====================================================================
+   1안 — 냥 월드 (파스텔 깅엄 · 무지개 테두리 상자 · 말랑한 젤리 버튼 · ✿ · ฅ)
+   기본 스타일(style.css)의 상자 섹션과 젤리 CTA 버튼을 그대로 살리고,
+   새로 생긴 부분(×, 나만의 상황언어, 보내기, 커뮤니티 끌어 붙이기)만 같은 말투로 더한다.
+   (상자를 걷어낸 시안은 _backup_skins/skin-nekos-boxless.css 에 보관)
+   ===================================================================== */
+
+/* ---- home: three jelly CTAs ---- */
+html[data-skin=nekos] .home-pill.is-board{background:linear-gradient(#fffbd0,#ffd23f 55%,#f0a800);box-shadow:0 0 0 3px #b07a00,inset 0 6px 6px #ffffffa0;-webkit-text-stroke-color:#8a5a00}
+html[data-skin=nekos] .home-pill{padding:10px 30px}
+html[data-skin=nekos] .home-floater{pointer-events:none}
+html[data-skin=nekos] .home-sub{display:none}
+
+/* ---- finder detail: small jelly × and a centred image ---- */
+html[data-skin=nekos] .detail-dialog .dialog-inner{position:relative;padding-top:48px}
+html[data-skin=nekos] .detail-x{position:absolute;top:10px;right:10px}
+html[data-skin=nekos] .detail-dialog .detail-image{display:flex;justify-content:center;align-items:center;margin:0 auto 14px;max-width:560px}
+html[data-skin=nekos] .detail-dialog .detail-image img{max-height:54vh;max-width:100%;width:auto;object-fit:contain}
+html[data-skin=nekos] .detail-tags{display:flex;flex-wrap:wrap;gap:6px}
+html[data-skin=nekos] .detail-hint{margin:8px 0 0;font:13px var(--pix);color:var(--hot);text-align:center}
+html[data-skin=nekos] .detail-cta{display:block;width:100%;margin-top:14px;padding:12px;font:900 20px var(--bubble)}
+
+/* ---- maker ---- */
+html[data-skin=nekos] .ready-note{font:12px var(--pix);color:var(--hot)}
+html[data-skin=nekos] #maker-canvas{max-height:calc(100vh - 300px);width:auto;max-width:100%;margin:0 auto;display:block}
+
+/* ---- result: 나만의 상황언어 + boxed send panel ---- */
+html[data-skin=nekos] .result-main{display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px}
+html[data-skin=nekos] .result-title{margin:0;font:900 clamp(28px,3vw,44px)/1.2 var(--bubble);color:#fff;-webkit-text-stroke:2px #ff7a00;text-shadow:3px 3px 0 #b84200,6px 6px 0 #ffd23f}
+html[data-skin=nekos] .result-image{position:relative;display:flex;justify-content:center}
+html[data-skin=nekos] #result-image{max-height:calc(100vh - 470px);width:auto;max-width:100%}
+html[data-skin=nekos] .send-panel{background:var(--pastel);border:5px solid;border-image:var(--rainbow45) 1;border-radius:0;padding:14px;margin:0;width:min(640px,100%);box-sizing:border-box}
+html[data-skin=nekos] .send-dests{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+html[data-skin=nekos] .send-dests button,html[data-skin=nekos] .send-dests button:hover{display:inline-flex;align-items:center;padding:10px 24px;border:3px solid #fff;border-radius:999px;background:var(--jelly);box-shadow:0 0 0 3px var(--pinkD),inset 0 6px 6px #ffffffa0;font:900 20px var(--bubble);color:#fff;-webkit-text-stroke:1px var(--plum);white-space:nowrap}
+html[data-skin=nekos] .send-dests button:nth-child(2){background:var(--jellyBlue);box-shadow:0 0 0 3px #1a5fb4,inset 0 6px 6px #ffffffa0;-webkit-text-stroke-color:#1a5fb4}
+html[data-skin=nekos] .send-dests button:nth-child(3){background:linear-gradient(#fffbd0,#ffd23f 55%,#f0a800);box-shadow:0 0 0 3px #b07a00,inset 0 6px 6px #ffffffa0;-webkit-text-stroke-color:#8a5a00}
+html[data-skin=nekos] .send-dests button[aria-pressed=true]{outline:4px dashed var(--hot);outline-offset:4px}
+html[data-skin=nekos] .send-dests button:disabled{filter:grayscale(.8);opacity:.45}
+html[data-skin=nekos] .send-actions{display:flex;gap:10px;justify-content:center;margin-top:14px}
+html[data-skin=nekos] .send-actions button,html[data-skin=nekos] .send-actions button:hover{padding:6px 18px;border:2px dotted var(--pink);border-radius:999px;background:#fff;font:16px var(--pix);color:var(--hot)}
+html[data-skin=nekos] .send-actions button:hover{border-style:solid}
+
+/* ---- community: boxed board, drag a meme in from the strip ---- */
+html[data-skin=nekos] .compose-preview{min-height:110px;display:flex;align-items:center;justify-content:center}
+html[data-skin=nekos] .compose-preview img{max-width:100%;max-height:180px;cursor:grab}
+html[data-skin=nekos] .compose-strip button{cursor:grab}
+html[data-skin=nekos] .board-canvas.is-drop .board-list{outline:4px dashed var(--hot);outline-offset:-10px}
+
+/* ---- pop-ups keep their window, minus the old label ---- */
+html[data-skin=nekos] .meme-popup-bar span:empty::before{content:'✿ ✿ ✿';color:#fff;font:12px var(--pix)}
+
+/* ---- maker side: counts as soft pills (same look as ‘배경으로’) ---- */
+html[data-skin=nekos] .panel-title>span,html[data-skin=nekos] .panel-title>span#sticker-count{background:#fff;border:2px solid #ff9ad9;border-radius:999px;color:var(--hot);font:15px var(--pix);padding:1px 12px;-webkit-text-stroke:0;text-shadow:none}
+/* pieces: one white cell each, the piece centred inside, no ‘배경’ tags */
+html[data-skin=nekos] .sticker-drawer{background:none;box-shadow:none;border:0;padding:2px;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-skin=nekos] .sticker-option,html[data-skin=nekos] .sticker-option:hover{padding:6px;background:#fff;border:2px solid #ffc2ea;border-radius:12px;box-shadow:none;display:block}
+html[data-skin=nekos] .sticker-option:hover{border-color:var(--hot)}
+html[data-skin=nekos] .sticker-option .sticker-art{border-radius:8px;width:100%}
+html[data-skin=nekos] .sticker-option .sticker-art img,html[data-skin=nekos] .sticker-option.is-scene .sticker-art img{max-width:88%;max-height:88%;object-fit:contain}
+html[data-skin=nekos] .sticker-option em{display:none}
+html[data-skin=nekos] .sticker-option.is-picked{border-color:var(--hot)}
+html[data-skin=nekos] .sticker-option.is-picked::after{border-radius:10px;font:900 16px var(--bubble);-webkit-text-stroke:0}
+/* stuck-on stickers: round chips, selected one dimmed with its number */
+html[data-skin=nekos] .layer-list{display:flex;flex-wrap:wrap;gap:8px}
+html[data-skin=nekos] .layer-chip,html[data-skin=nekos] .layer-chip:hover{width:56px;height:56px;padding:0;border:3px solid #ff9ad9;border-radius:50%;background:#fff;overflow:hidden;justify-content:center;max-width:none}
+html[data-skin=nekos] .layer-chip img{width:78%;height:78%;object-fit:contain;background:none}
+html[data-skin=nekos] .layer-chip[aria-pressed=true]{border-color:var(--hot);background:#fff}
+html[data-skin=nekos] .layer-chip[aria-pressed=true]::after{font:900 20px var(--bubble)}
+html[data-skin=nekos] .layer-actions button{font-size:14px;padding:6px 2px;letter-spacing:-.03em}
+/* community side: the white preview box keeps the same inner gap as the strip below */
+html[data-skin=nekos] .side-panel .board-compose{padding:12px}
+html[data-skin=nekos] .side-panel .compose-preview{max-width:none;width:100%;justify-self:stretch;box-sizing:border-box}
+html[data-skin=nekos] .side-panel .compose-pick{gap:12px}

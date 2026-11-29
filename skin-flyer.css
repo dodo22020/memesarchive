@@ -1,0 +1,223 @@
+/* =====================================================================
+   2안 — 찌라시 폭탄 (검은 바탕 · 형광 노랑/빨강/하늘 · 굵게 기운 글자 · 별 터짐 ★)
+   상자 없음: 창·패널·카드 대신 짤 더미와 별 모양 버튼만.
+   이 파일의 요소(검정 바탕·형광 별 터짐·기운 굵은 글자)는 1안·3안에서 쓰지 않는다.
+   (이전 '윈도우 창' 찌라시 시안은 style-flyer-windows-backup.css 에 보관)
+   ===================================================================== */
+html[data-skin=flyer]{--f-yel:#ffe600;--f-red:#ff2b2b;--f-cyan:#18e7ff;--f-bg:#0b0b0b;--f-ink:#fff;
+  --f-head:Impact,'Haettenschweiler','Arial Narrow Bold','Arial Black','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --f-body:'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',Arial,sans-serif;
+  --f-burst:polygon(50% 0%,61% 14%,79% 6%,80% 24%,98% 27%,88% 43%,100% 57%,84% 66%,89% 84%,69% 82%,60% 100%,47% 86%,31% 98%,27% 80%,8% 83%,14% 64%,0% 52%,13% 39%,4% 21%,23% 21%,28% 3%,41% 14%)}
+html[data-skin=flyer] body{background:var(--f-bg)!important;background-image:none!important;color:var(--f-ink);font:15px/1.5 var(--f-body)}
+
+/* ---- no boxes anywhere ---- */
+html[data-skin=flyer] :is(.app-shell,.app-body,.side-panel,.main-panel,.page-container,.site-header,.preview-window,.result-image,.board,.board-canvas,.board-compose,.compose-preview,.compose-pick,.compose-choices,.compose-strip,.selection-tray,.work-panel,.panel-title,.send-panel,.detail-box,.detail-image,.dialog-inner,.dialog-header,.tray-thumb,.source-slot,.source-thumb,.sticker-drawer,.sticker-option,.sticker-art,.ready-shelf,.ready-card,.ready-art,.layer-list,.layer-controls,.layer-chip,.board-post,.post-image,.canvas-wrap,.maker-preview-column,.maker-workspace,.side-screen,.side-grid,.drawer-tabs,.mode-switch,.choice-row,.home-floater,.meme-tile,.meme-popup,.meme-popup-bar,.meme-popup-body,.catalog-option,.catalog-picker,.search-form,.skin-switch,.home-screen){background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:0!important;filter:none}
+html[data-skin=flyer] .app-body :is(section,div,aside,fieldset,details,form,figure,li,p,ol,ul){background-image:none;border:0;box-shadow:none}
+html[data-skin=flyer] *::before,html[data-skin=flyer] *::after{text-shadow:none}
+html[data-skin=flyer] :is(h2,h3,legend,.field-label,.side-sub,.preview-window,.result-image,.canvas-wrap,.detail-image,.side-label .bar-label,.panel-title h2)::before,
+html[data-skin=flyer] :is(.preview-window,.result-image,.canvas-wrap,.detail-image)::after{content:none!important}
+html[data-skin=flyer] :is(.app-body,dialog,.home-screen,.popup-layer) button{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;filter:none;transform:none;min-height:0;padding:0;font:900 15px/1.3 var(--f-body);color:var(--f-ink);text-shadow:none;-webkit-text-stroke:0;cursor:pointer;letter-spacing:0}
+html[data-skin=flyer] :is(.app-body,dialog) button:hover{color:var(--f-yel)}
+html[data-skin=flyer] :is(.app-body,dialog) button[aria-pressed=true]{color:var(--f-yel);text-decoration:underline 3px var(--f-red);text-underline-offset:4px}
+html[data-skin=flyer] .app-body :is(input,textarea){background:none!important;border:0!important;border-bottom:3px solid var(--f-yel)!important;border-radius:0!important;box-shadow:none!important;color:var(--f-yel);font:900 18px/1.3 var(--f-body);padding:4px 0}
+html[data-skin=flyer] .app-body :is(input,textarea)::placeholder{color:#777}
+html[data-skin=flyer] input[type=range]{accent-color:var(--f-red);border:0!important}
+html[data-skin=flyer] .app-body :is(p,span,small,label,legend,h2,h3,b,em,i){text-shadow:none;-webkit-text-stroke:0;color:inherit}
+html[data-skin=flyer] .side-sub{font:900 12px/1 var(--f-body);color:var(--f-red);letter-spacing:.1em;width:100%;margin:10px 0 2px}
+html[data-skin=flyer] .toast{background:none!important;border:0!important;box-shadow:none!important;font:900 20px/1.2 var(--f-head);color:var(--f-yel);-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 var(--f-red)}
+
+/* ---- header ---- */
+html[data-skin=flyer] .site-header{padding:12px 22px 4px;min-height:0;position:relative;z-index:5}
+html[data-skin=flyer] .brand-word{font:italic 900 40px/1 var(--f-head)!important;letter-spacing:-1px;color:var(--f-yel)!important;-webkit-text-fill-color:var(--f-yel)!important;background:none!important;-webkit-text-stroke:0!important;text-shadow:3px 3px 0 var(--f-red)!important;filter:none!important;transform:skewX(-8deg)}
+html[data-skin=flyer] .brand-word small{color:var(--f-cyan);-webkit-text-fill-color:var(--f-cyan)}
+html[data-skin=flyer] .tab,html[data-skin=flyer] .tab:hover{background:none!important;border:0!important;box-shadow:none!important;padding:0}
+html[data-skin=flyer] .tab span{font:italic 900 22px/1 var(--f-head);color:var(--f-cyan);-webkit-text-stroke:0;text-shadow:none;text-transform:uppercase}
+
+/* ---- home: a heap of memes, three bursts ---- */
+html[data-skin=flyer] .home-screen{min-height:calc(100vh - 70px);overflow:hidden}
+html[data-skin=flyer] .home-floater{pointer-events:none;animation:none!important;opacity:.9;border:0!important}
+html[data-skin=flyer] .home-floater img{border:0!important;box-shadow:6px 6px 0 rgba(0,0,0,.6)}
+html[data-skin=flyer] .home-center{z-index:3}
+html[data-skin=flyer] .home-title{font:italic 900 clamp(40px,6.4vw,104px)/.95 var(--f-head)!important;color:var(--f-yel)!important;-webkit-text-stroke:3px #000!important;text-shadow:6px 6px 0 var(--f-red)!important;letter-spacing:-1px;transform:rotate(-4deg) skewX(-6deg);text-transform:uppercase}
+html[data-skin=flyer] .home-count{color:var(--f-cyan)!important}
+html[data-skin=flyer] .home-count::before{content:none!important}
+html[data-skin=flyer] .home-sub,html[data-skin=flyer] .home-or{display:none}
+html[data-skin=flyer] .home-actions{gap:8px;margin-top:24px}
+html[data-skin=flyer] .home-screen .home-pill,html[data-skin=flyer] .home-screen .home-pill:hover{width:200px;height:200px;padding:0!important;clip-path:var(--f-burst);font:italic 900 34px/1 var(--f-head)!important;color:#000!important;-webkit-text-stroke:0!important;text-transform:uppercase;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+html[data-skin=flyer] .home-screen .home-pill.is-find{background:var(--f-yel)!important;transform:rotate(-10deg)}
+html[data-skin=flyer] .home-screen .home-pill.is-make{background:var(--f-red)!important;color:#fff!important;transform:rotate(7deg) translateY(18px)}
+html[data-skin=flyer] .home-screen .home-pill.is-board{background:var(--f-cyan)!important;transform:rotate(-4deg);font-size:26px!important}
+html[data-skin=flyer] .home-screen .home-pill:hover{transform:rotate(0) scale(1.12)!important}
+html[data-skin=flyer] .skin-switch{margin-top:30px}
+html[data-skin=flyer] .skin-switch b{display:none}
+html[data-skin=flyer] .skin-switch button{font:900 14px var(--f-body)!important;color:#888!important}
+html[data-skin=flyer] .skin-switch button[aria-pressed=true]{color:var(--f-yel)!important}
+
+/* ---- finder: stacked words + a dense heap ---- */
+html[data-skin=flyer] .app-body{gap:24px;padding:6px 22px 40px}
+html[data-skin=flyer] .side-panel{width:250px;padding:0 0 30px;gap:12px}
+html[data-skin=flyer] .search-form{display:flex;align-items:flex-end;gap:8px}
+html[data-skin=flyer] .search-form textarea{font:italic 900 24px/1.2 var(--f-head)!important}
+html[data-skin=flyer] .search-icon{display:none}
+html[data-skin=flyer] .search-button{font-size:0!important;width:58px;height:58px;background:var(--f-red)!important;clip-path:var(--f-burst);flex:none}
+html[data-skin=flyer] .search-button::before{content:'GO!';font:italic 900 18px/1 var(--f-head);color:#fff}
+html[data-skin=flyer] .side-label .bar-label{background:none!important;border:0!important;box-shadow:none!important;padding:0;font:italic 900 26px/1 var(--f-head);color:var(--f-cyan);text-transform:uppercase;-webkit-text-stroke:0;text-shadow:none}
+html[data-skin=flyer] .side-grid{display:flex!important;flex-wrap:wrap;gap:0 10px}
+html[data-skin=flyer] :is(.category-tab,.example-chip){font:900 15px/1.55 var(--f-body)!important}
+html[data-skin=flyer] :is(.category-tab,.example-chip):nth-child(3n){color:var(--f-yel)}
+html[data-skin=flyer] :is(.category-tab,.example-chip):nth-child(3n+1){color:#fff}
+html[data-skin=flyer] :is(.category-tab,.example-chip):nth-child(3n+2){color:var(--f-cyan)}
+html[data-skin=flyer] :is(.category-tab,.example-chip) span{display:none}
+html[data-skin=flyer] .meme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:0!important;margin:0}
+html[data-skin=flyer] .meme-tile{position:relative;aspect-ratio:1;padding:0;overflow:visible;display:block}
+html[data-skin=flyer] .meme-tile img{width:100%;height:100%;object-fit:contain;border:0!important;background:#000;transition:transform .12s}
+html[data-skin=flyer] .meme-tile:hover{z-index:2}
+html[data-skin=flyer] .meme-tile:hover img{transform:scale(1.35) rotate(-4deg);box-shadow:8px 8px 0 var(--f-red)}
+html[data-skin=flyer] .meme-tile .tile-cap{display:none}
+html[data-skin=flyer] .load-more{font:italic 900 26px var(--f-head)!important;color:var(--f-yel)!important;margin:28px auto;display:block}
+
+/* ---- detail & about: black curtain ---- */
+html[data-skin=flyer] dialog{background:transparent!important;border:0!important;box-shadow:none!important;padding:16px;color:#fff;overflow:visible}
+html[data-skin=flyer] dialog::backdrop{background:rgba(0,0,0,.9)}
+html[data-skin=flyer] .detail-x,html[data-skin=flyer] .icon-button{position:absolute;top:0;right:0;font:900 30px/1 var(--f-head)!important;color:var(--f-red)!important}
+html[data-skin=flyer] .detail-image{display:flex;justify-content:center;margin-bottom:16px}
+html[data-skin=flyer] .detail-image img{max-height:58vh;max-width:100%;object-fit:contain;border:0!important;transform:rotate(-2deg);box-shadow:10px 10px 0 var(--f-yel)}
+html[data-skin=flyer] .detail-box h3{font:italic 900 26px/1 var(--f-head);color:var(--f-cyan);text-transform:uppercase;background:none!important;border:0!important}
+html[data-skin=flyer] .detail-tags{display:flex;flex-wrap:wrap;gap:0 12px}
+html[data-skin=flyer] .tag-pill{font:900 17px var(--f-body)!important;color:var(--f-yel)!important}
+html[data-skin=flyer] .detail-hint{color:#999;font:900 12px var(--f-body);margin:6px 0 0}
+html[data-skin=flyer] .detail-cta,html[data-skin=flyer] .detail-cta:hover{display:block;margin:22px auto 0;font:italic 900 30px/1.1 var(--f-head)!important;color:var(--f-red)!important;-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 var(--f-yel)!important}
+html[data-skin=flyer] #about-title{font:italic 900 30px/1.15 var(--f-head);color:var(--f-yel);padding-right:40px;transform:skewX(-6deg)}
+html[data-skin=flyer] .about-body{font:900 17px/1.8 var(--f-body);color:#fff}
+
+/* ---- maker ---- */
+html[data-skin=flyer] .mode-switch{display:flex;gap:4px 14px;flex-wrap:wrap}
+html[data-skin=flyer] .mode-switch button{font:italic 900 22px/1.2 var(--f-head)!important;text-transform:uppercase}
+html[data-skin=flyer] .panel-title{display:flex;justify-content:space-between;align-items:baseline;padding:0;margin:2px 0}
+html[data-skin=flyer] .panel-title h2,html[data-skin=flyer] .panel-title h2 b{font:italic 900 22px/1 var(--f-head)!important;color:var(--f-cyan)!important;background:none!important;border:0!important;padding:0;text-transform:uppercase}
+html[data-skin=flyer] .panel-title span,html[data-skin=flyer] .drawer-tabs i{display:none}
+html[data-skin=flyer] .source-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+html[data-skin=flyer] .source-thumb img{width:100%;aspect-ratio:1;object-fit:contain;border:0!important;background:#000}
+html[data-skin=flyer] .source-slot.empty{aspect-ratio:1;font:900 30px var(--f-head)!important;color:#444!important}
+html[data-skin=flyer] .source-base{font:900 12px var(--f-body)!important;color:#aaa!important}
+html[data-skin=flyer] .source-remove{color:var(--f-red)!important;font-size:18px!important}
+html[data-skin=flyer] .sticker-drawer{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-height:300px;overflow:auto}
+html[data-skin=flyer] :is(.sticker-art,.ready-art) img{width:100%;height:auto;object-fit:contain;border:0!important}
+html[data-skin=flyer] .sticker-option:hover img{transform:scale(1.2) rotate(-6deg)}
+html[data-skin=flyer] .sticker-option em,html[data-skin=flyer] .ready-card b,html[data-skin=flyer] .ready-card em{font:900 11px var(--f-body);color:var(--f-yel);font-style:normal}
+html[data-skin=flyer] .layer-list{display:flex;flex-wrap:wrap;gap:4px}
+html[data-skin=flyer] .layer-chip img{width:44px;height:44px;object-fit:contain;border:0!important}
+html[data-skin=flyer] .layer-chip[aria-pressed=true] img{transform:rotate(-8deg) scale(1.15)}
+html[data-skin=flyer] .layer-actions{display:flex;flex-wrap:wrap;gap:0 10px}
+html[data-skin=flyer] .ready-note{color:#888;font:900 11px var(--f-body)}
+html[data-skin=flyer] .canvas-wrap{display:flex;justify-content:center;align-items:center;padding:0}
+html[data-skin=flyer] #maker-canvas{max-height:calc(100vh - 230px);width:auto;max-width:100%;border:0!important;box-shadow:12px 12px 0 var(--f-red)!important;transform:rotate(-1.5deg)}
+html[data-skin=flyer] .preview-empty{font-size:0!important;border:0!important;width:260px;height:260px;margin:60px auto;clip-path:var(--f-burst);background:var(--f-yel)!important;display:flex;align-items:center;justify-content:center}
+html[data-skin=flyer] .preview-empty::before{content:'짤을 골라!';font:italic 900 30px/1 var(--f-head);color:#000}
+html[data-skin=flyer] #finish-button,html[data-skin=flyer] #finish-button:hover{display:flex;align-items:center;justify-content:center;width:150px;height:150px;margin:-60px 6% 0 auto;position:relative;z-index:3;clip-path:var(--f-burst);background:var(--f-yel)!important;font:italic 900 32px/1 var(--f-head)!important;color:#000!important;transform:rotate(12deg)}
+html[data-skin=flyer] #finish-button b{font:inherit;color:inherit}
+html[data-skin=flyer] #finish-button:disabled{background:#333!important;color:#666!important}
+
+/* ---- result ---- */
+html[data-skin=flyer] .result-main{display:flex;flex-direction:column;align-items:center;gap:10px}
+html[data-skin=flyer] .result-title{margin:0;font:italic 900 clamp(40px,5vw,80px)/1 var(--f-head);color:var(--f-yel);-webkit-text-stroke:2px #000;text-shadow:5px 5px 0 var(--f-red);transform:rotate(-3deg) skewX(-6deg)}
+html[data-skin=flyer] #result-image{max-height:calc(100vh - 360px);width:auto;max-width:100%;border:0!important;box-shadow:12px 12px 0 var(--f-cyan);transform:rotate(1.5deg)}
+html[data-skin=flyer] .send-dests{display:flex;gap:0;justify-content:center;margin-top:-26px;position:relative;z-index:2}
+html[data-skin=flyer] .send-dests button{width:150px;height:150px;clip-path:var(--f-burst);display:flex!important;align-items:center;justify-content:center;font:italic 900 22px/1.05 var(--f-head)!important;text-decoration:none!important;color:#000!important}
+html[data-skin=flyer] .send-dests button:nth-child(1){background:var(--f-yel)!important;transform:rotate(-8deg)}
+html[data-skin=flyer] .send-dests button:nth-child(2){background:var(--f-red)!important;color:#fff!important;transform:rotate(6deg)}
+html[data-skin=flyer] .send-dests button:nth-child(3){background:var(--f-cyan)!important;transform:rotate(-3deg)}
+html[data-skin=flyer] .send-dests button:disabled{opacity:.18}
+html[data-skin=flyer] .send-actions{display:flex;gap:26px;justify-content:center}
+html[data-skin=flyer] .send-actions button{font:italic 900 24px var(--f-head)!important;color:var(--f-yel)!important;text-transform:uppercase}
+html[data-skin=flyer] .send-actions button:nth-child(2){color:var(--f-cyan)!important}
+html[data-skin=flyer] .send-actions button:nth-child(3){color:#fff!important}
+
+/* ---- community ---- */
+html[data-skin=flyer] .compose-preview{min-height:120px;display:flex;justify-content:center;align-items:center}
+html[data-skin=flyer] .compose-preview img{max-width:100%;max-height:200px;box-shadow:6px 6px 0 var(--f-yel)}
+html[data-skin=flyer] .compose-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:0;max-height:320px;overflow:auto}
+html[data-skin=flyer] .compose-strip img{width:100%;aspect-ratio:1;object-fit:contain;background:#000;border:0!important}
+html[data-skin=flyer] .compose-strip [aria-pressed=true] img{transform:scale(1.15) rotate(-5deg)}
+html[data-skin=flyer] #compose-submit{width:110px;height:110px;clip-path:var(--f-burst);background:var(--f-red)!important;color:#fff!important;font:italic 900 22px/1 var(--f-head)!important;display:flex!important;align-items:center;justify-content:center;margin-top:8px}
+html[data-skin=flyer] #compose-submit:disabled{background:#333!important;color:#666!important}
+html[data-skin=flyer] .board-post .post-image img{border:0!important;box-shadow:6px 6px 0 rgba(255,230,0,.85)!important}
+html[data-skin=flyer] .board-post:nth-child(odd) .post-image img{transform:rotate(-5deg)}
+html[data-skin=flyer] .board-post:nth-child(even) .post-image img{transform:rotate(4deg);box-shadow:6px 6px 0 rgba(255,43,43,.85)!important}
+
+/* ---- pop-ups: a burst of words over a meme ---- */
+html[data-skin=flyer] .meme-popup{width:210px}
+html[data-skin=flyer] .meme-popup-bar{display:flex;justify-content:flex-end;padding:0;height:auto}
+html[data-skin=flyer] .meme-popup-bar span{display:none}
+html[data-skin=flyer] .meme-popup-x{font:900 26px var(--f-head)!important;color:var(--f-red)!important}
+html[data-skin=flyer] .meme-popup-body{position:relative}
+html[data-skin=flyer] .meme-popup-copy{position:absolute;left:-30px;top:-34px;z-index:2;width:120px;height:120px;clip-path:var(--f-burst);background:var(--f-yel);color:#000;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font:italic 900 15px/1.05 var(--f-head);transform:rotate(-12deg)}
+html[data-skin=flyer] .meme-popup-body img{width:100%;border:0!important;box-shadow:8px 8px 0 var(--f-red)}
+
+@media(max-width:900px){
+  html[data-skin=flyer] .app-body{flex-direction:column}
+  html[data-skin=flyer] .side-panel{width:auto}
+  html[data-skin=flyer] .home-screen .home-pill,html[data-skin=flyer] .home-screen .home-pill:hover{width:130px;height:130px;font-size:24px!important}
+}
+html[data-skin=flyer] dialog :is(p,section,div){background:none!important;border:0!important;box-shadow:none!important}
+html[data-skin=flyer] :is(.bar-label,.side-label,.tab span,.panel-title h2,.detail-box h3)::after{content:none!important}
+html[data-skin=flyer] dialog :is(h2,h3,p,span){-webkit-text-stroke:0}
+
+/* =====================================================================
+   v3 — 첫 페이지만 검정, 나머지 페이지는 흰 바탕 (찌라시 인쇄물처럼).
+   흰 바탕에서는 노랑 글자 → 검정, 하늘 → 파랑으로 바꾸고, 노랑은 면(별 터짐·그림자)으로만 쓴다.
+   Maker 페이지에서만 하얀 상자 섹션을 부분적으로 사용한다.
+   ===================================================================== */
+html[data-skin=flyer]:not([data-screen=home]){--f-blue:#0047ff}
+html[data-skin=flyer]:not([data-screen=home]) body{background:#fff!important;color:#111}
+html[data-skin=flyer]:not([data-screen=home]) .brand-word{color:#111!important;-webkit-text-fill-color:#111!important;text-shadow:3px 3px 0 var(--f-yel),5px 5px 0 var(--f-red)!important}
+html[data-skin=flyer]:not([data-screen=home]) .brand-word small{color:var(--f-red);-webkit-text-fill-color:var(--f-red)}
+/* header buttons back on Finder / Maker / Community */
+html[data-skin=flyer]:not([data-screen=home]) .tabs{display:flex;gap:18px;align-items:center}
+html[data-skin=flyer]:not([data-screen=home]) .tab span{color:#111}
+html[data-skin=flyer]:not([data-screen=home]) .tab:hover span{color:var(--f-red)}
+html[data-skin=flyer][data-screen=finder] .tab[data-action=finder] span,
+html[data-skin=flyer][data-screen=maker] .tab[data-action=maker] span,
+html[data-skin=flyer][data-screen=result] .tab[data-action=maker] span,
+html[data-skin=flyer][data-screen=community] .tab[data-action=community] span{color:#111;background:var(--f-yel);padding:2px 8px;box-shadow:3px 3px 0 var(--f-red);display:inline-block;transform:rotate(-3deg)}
+html[data-skin=flyer] .home-screen .home-actions .home-pill.home-pill,html[data-skin=flyer] .home-screen .home-actions .home-pill.home-pill:hover{font-size:0!important;color:transparent}
+html[data-skin=flyer] .home-screen .home-pill::before{color:#000}
+html[data-skin=flyer] .home-screen .home-pill.is-make::before{color:#fff}
+html[data-skin=flyer] .home-screen .home-pill.is-find::before{content:'FINDER';font:italic 900 38px/1 var(--f-head)}
+html[data-skin=flyer] .home-screen .home-pill.is-make::before{content:'MAKER';font:italic 900 40px/1 var(--f-head)}
+html[data-skin=flyer] .home-screen .home-pill.is-board::before{content:'COMMU-NITY';font:italic 900 28px/1 var(--f-head);width:7ch;text-align:center;word-break:break-all}
+/* text that was white / yellow on black */
+html[data-skin=flyer]:not([data-screen=home]) .app-body :is(button){color:#111}
+html[data-skin=flyer]:not([data-screen=home]) .app-body button:hover{color:var(--f-red)}
+html[data-skin=flyer]:not([data-screen=home]) .app-body button[aria-pressed=true]{color:#111;background:var(--f-yel)!important;text-decoration:none}
+html[data-skin=flyer]:not([data-screen=home]) .app-body :is(input,textarea){color:#111;border-bottom-color:#111!important}
+html[data-skin=flyer]:not([data-screen=home]) .side-label .bar-label{color:var(--f-blue)}
+html[data-skin=flyer]:not([data-screen=home]) :is(.category-tab,.example-chip):nth-child(3n){color:var(--f-red)}
+html[data-skin=flyer]:not([data-screen=home]) :is(.category-tab,.example-chip):nth-child(3n+1){color:#111}
+html[data-skin=flyer]:not([data-screen=home]) :is(.category-tab,.example-chip):nth-child(3n+2){color:var(--f-blue)}
+html[data-skin=flyer]:not([data-screen=home]) .meme-tile img,html[data-skin=flyer]:not([data-screen=home]) .compose-strip img{background:#fff}
+html[data-skin=flyer]:not([data-screen=home]) .load-more{color:#111!important;background:var(--f-yel)!important;padding:4px 14px!important;box-shadow:4px 4px 0 var(--f-red)!important}
+html[data-skin=flyer]:not([data-screen=home]) .toast{color:#111;-webkit-text-stroke:0;text-shadow:3px 3px 0 var(--f-yel)}
+html[data-skin=flyer]:not([data-screen=home]) .panel-title h2,html[data-skin=flyer]:not([data-screen=home]) .panel-title h2 b{color:var(--f-blue)!important}
+html[data-skin=flyer]:not([data-screen=home]) :is(.sticker-option em,.ready-card b,.ready-card em){color:var(--f-red)}
+html[data-skin=flyer]:not([data-screen=home]) .source-thumb img{background:#fff}
+html[data-skin=flyer]:not([data-screen=home]) .source-slot.empty{color:#ccc!important}
+html[data-skin=flyer]:not([data-screen=home]) .source-base{color:#666!important}
+html[data-skin=flyer]:not([data-screen=home]) #finish-button:disabled,html[data-skin=flyer]:not([data-screen=home]) #compose-submit:disabled{background:#e6e6e6!important;color:#aaa!important}
+html[data-skin=flyer]:not([data-screen=home]) .result-title{color:#111;-webkit-text-stroke:0;text-shadow:4px 4px 0 var(--f-yel),7px 7px 0 var(--f-red)}
+html[data-skin=flyer]:not([data-screen=home]) .send-actions button{color:#111!important}
+html[data-skin=flyer]:not([data-screen=home]) .send-actions button:nth-child(2){color:var(--f-red)!important}
+html[data-skin=flyer]:not([data-screen=home]) .send-actions button:nth-child(3){color:var(--f-blue)!important}
+html[data-skin=flyer]:not([data-screen=home]) .compose-preview img{box-shadow:6px 6px 0 var(--f-red)}
+
+/* Maker only: white boxes, partly */
+html[data-skin=flyer][data-screen=maker] .side-panel .work-panel{background:#fff!important;border:3px solid #111!important;box-shadow:7px 7px 0 var(--f-yel)!important;padding:10px 12px 12px!important;margin-bottom:6px}
+html[data-skin=flyer][data-screen=maker] .side-panel .work-panel:nth-of-type(2n){box-shadow:7px 7px 0 var(--f-blue)!important}
+html[data-skin=flyer][data-screen=maker] .side-panel .work-panel .panel-title{border-bottom:3px solid #111!important;margin:-2px 0 8px;padding-bottom:4px}
+
+/* Community: drag a meme from the strip and drop it on the board */
+html[data-skin=flyer] .compose-strip button,html[data-skin=flyer] .compose-preview img{cursor:grab}
+html[data-skin=flyer] .board-canvas.is-drop{outline:5px dashed var(--f-red);outline-offset:-8px}
+/* Maker side title ‘MAKE’: same voice as the CATEGORIES / TAGS labels (no jelly pill) */
+html[data-skin=flyer] .side-panel .mode-switch::before{content:'MAKE';display:block;flex-basis:100%;width:100%;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0 0 4px;font:italic 900 26px/1 var(--f-head)!important;color:var(--f-cyan);-webkit-text-stroke:0!important;text-shadow:none!important;text-transform:uppercase;justify-self:start;text-align:left}
+html[data-skin=flyer]:not([data-screen=home]) .side-panel .mode-switch::before{color:var(--f-blue)}

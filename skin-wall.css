@@ -1,0 +1,385 @@
+/* =====================================================================
+   3안 — 짤 벽 (흰 바탕 · 가는 선 · 괄호 ( ) 하나로 말하기)
+   이 파일의 요소(흰 모눈 같은 짤 벽·괄호·고정폭 글자)는 1안·2안에서 쓰지 않는다.
+   교수님 피드백 반영: 짤을 강박적으로 모은 벽 · 설명 대신 표현 · 상자 없애기
+   Finder(찾기)와 Maker(만들기)만 크게. 기호는 괄호 ( ) 하나로 통일.
+   기본(My Nekos World ver.) 위에 덮어쓰는 파일
+   ===================================================================== */
+:root{--w-ink:#111;--w-pt:#e4007f;--w-paper:#fff;--w-mute:#9a9a9a;
+  --w-sans:-apple-system,'Helvetica Neue','Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;
+  --w-mono:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+html[data-skin=wall] body{background:var(--w-paper);background-image:none;color:var(--w-ink);font:14px/1.5 var(--w-sans)}
+html[data-skin=wall] *{text-shadow:none}
+
+/* ---- remove every box: frames, panels, cards become transparent ---- */
+html[data-skin=wall] .app-shell,html[data-skin=wall] .app-body,html[data-skin=wall] .main-panel,html[data-skin=wall] .side-panel,html[data-skin=wall] .page-container,
+html[data-skin=wall] .app-body :is(section,div,aside,fieldset,details,form,figure,ol,ul,li,p,dl,header),
+html[data-skin=wall] dialog .dialog-inner{background:none;background-image:none;border:0;outline:0;box-shadow:none;border-radius:0;filter:none}
+html[data-skin=wall] .app-shell{max-width:none;margin:0;padding:0}
+html[data-skin=wall] .app-body{display:flex;flex-direction:row;gap:48px;padding:8px 32px 64px;min-height:0}
+html[data-skin=wall] .app-body button,html[data-skin=wall] .app-body input,html[data-skin=wall] .app-body textarea,html[data-skin=wall] .app-body select,
+html[data-skin=wall] dialog button{background:none;background-image:none;border:0;box-shadow:none;border-radius:0;color:var(--w-ink);font-family:var(--w-sans);filter:none;transform:none;-webkit-text-stroke:0;text-decoration:none;min-height:0}
+html[data-skin=wall] .app-body button:hover,html[data-skin=wall] dialog button:hover{background:none;color:var(--w-pt)}
+html[data-skin=wall] .app-body button[aria-pressed=true]{color:var(--w-pt);background:none}
+html[data-skin=wall] .app-body button:disabled{color:#ccc}
+html[data-skin=wall] .app-body input,html[data-skin=wall] .app-body textarea{border-bottom:1px solid var(--w-ink);padding:4px 0;font-size:15px}
+html[data-skin=wall] .app-body input:focus,html[data-skin=wall] .app-body textarea:focus{outline:0;border-bottom-color:var(--w-pt)}
+html[data-skin=wall] .app-body :focus-visible,html[data-skin=wall] .site-header :focus-visible{outline:2px solid var(--w-pt);outline-offset:3px}
+
+/* ---- what the wall does not need: explanations, decorations ---- */
+html[data-skin=wall] .fly-ticker,html[data-skin=wall] .fly-pagehead,html[data-skin=wall] .fly-taskbar,html[data-skin=wall] .flyer-home,html[data-skin=wall] .popup-layer,
+html[data-skin=wall] .note,html[data-skin=wall] .side-note,html[data-skin=wall] .side-label,html[data-skin=wall] .side-status,html[data-skin=wall] .header-tagline,
+html[data-skin=wall] .collection-note,html[data-skin=wall] .count-bubble,html[data-skin=wall] .mode-ribbon,html[data-skin=wall] .preview-context,
+html[data-skin=wall] .home-title,html[data-skin=wall] .home-sub,html[data-skin=wall] .home-or,html[data-skin=wall] .receipt-disclaimer,html[data-skin=wall] .board-hint,
+html[data-skin=wall] .drop-zone small,html[data-skin=wall] .feedback{display:none!important}
+
+/* ---- header: brand small, two verbs big ---- */
+html[data-skin=wall] .site-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;background:var(--w-paper);background-image:none;border:0;border-image:none;box-shadow:none;min-height:0;padding:16px 32px 12px}
+html[data-skin=wall] .brand{background:none;border:0;box-shadow:none;padding:0}
+html[data-skin=wall] .brand-word{font:700 13px/1 var(--w-mono);letter-spacing:.06em;color:var(--w-ink);background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:var(--w-ink);-webkit-text-stroke:0;filter:none;text-transform:uppercase}
+html[data-skin=wall] .brand-word small{display:none}
+html[data-skin=wall] .tabs{display:flex;align-items:baseline;gap:22px}
+html[data-skin=wall] .tab,html[data-skin=wall] .tab:hover,html[data-skin=wall] .tab.active{width:auto;height:auto;padding:0;margin:0;background:none;background-image:none;border:0;box-shadow:none;border-radius:0;transform:none;filter:none;outline:0}
+html[data-skin=wall] .tab span{font:300 34px/1 var(--w-sans);letter-spacing:-.02em;color:var(--w-ink);-webkit-text-stroke:0;text-decoration:none;background:none}
+html[data-skin=wall] .tab span::before{content:'(';color:var(--w-pt);margin-right:.06em}
+html[data-skin=wall] .tab span::after{content:')';color:var(--w-pt);margin-left:.06em}
+html[data-skin=wall] .tab.active span,html[data-skin=wall] .tab:hover span{color:var(--w-pt)}
+html[data-skin=wall] .tab[data-action=about] span{font:300 22px/1 var(--w-sans);color:var(--w-ink)}
+
+/* ---- HOME: the obsessive wall (contact sheet) + two words inside it ---- */
+html[data-skin=wall] .home-screen{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-rows:132px;grid-auto-flow:row dense;gap:20px 16px;padding:24px 32px 48px;background:none;background-image:none;min-height:0;position:relative;overflow:visible;align-items:start}
+html[data-skin=wall] .home-floaters,html[data-skin=wall] .home-center,html[data-skin=wall] .home-actions{display:contents}
+html[data-skin=wall] .home-floater{position:static;inset:auto;transform:none;rotate:none;animation:none;width:auto;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;filter:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+html[data-skin=wall] .home-floater img{display:block;width:100%;height:104px;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:none}
+html[data-skin=wall] .home-pill,html[data-skin=wall] .home-pill:hover{background:none;background-image:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:0;font-size:0;line-height:1;color:var(--w-pt);display:flex;align-items:center;justify-content:center;white-space:nowrap;transform:none;filter:none;align-self:stretch}
+html[data-skin=wall] .home-pill::before{font:200 92px/1 var(--w-sans);letter-spacing:-.04em;color:var(--w-pt)}
+html[data-skin=wall] .home-pill.is-find::before{content:'( Finder )'}
+html[data-skin=wall] .home-pill.is-make::before{content:'( Maker )'}
+html[data-skin=wall] .home-pill.is-board::before{content:'( Community )';font-size:56px}
+html[data-skin=wall] .home-pill:hover::before{color:var(--w-ink)}
+html[data-skin=wall] .home-pill.is-find{grid-column:2 / span 4;grid-row:2}
+html[data-skin=wall] .home-pill.is-make{grid-column:-6 / span 4;grid-row:4}
+html[data-skin=wall] .home-pill.is-board{grid-column:2 / span 4;grid-row:5}
+html[data-skin=wall] .skin-switch{position:fixed;left:32px;bottom:14px;z-index:40;display:flex;gap:10px;align-items:center;background:var(--w-paper);border:0;box-shadow:none;padding:2px 0;font:11px/1 var(--w-sans)}
+html[data-skin=wall] .skin-switch b{display:none}
+html[data-skin=wall] .skin-switch button{background:none;border:0;box-shadow:none;border-radius:0;padding:0;font:11px/1 var(--w-sans);color:var(--w-mute)}
+html[data-skin=wall] .skin-switch button[aria-pressed=true]{color:var(--w-pt)}
+
+
+/* ---- FINDER: one line to write a situation, words to pick, the wall ---- */
+html[data-skin=wall] .side-panel{flex:none;width:250px;position:sticky;top:76px;align-self:flex-start;max-height:calc(100vh - 96px);overflow-y:auto;padding:0;gap:18px;scrollbar-width:thin}
+html[data-skin=wall] .search-form{display:flex;align-items:flex-end;gap:8px;border-bottom:2px solid var(--w-ink);padding:0 0 4px;background:none}
+html[data-skin=wall] .search-form textarea{flex:1;border:0;font:400 22px/1.3 var(--w-sans);padding:0;height:auto;min-height:30px;resize:none;background:none;box-shadow:none;border-radius:0}
+html[data-skin=wall] .search-form textarea::placeholder{color:#c4c4c4}
+html[data-skin=wall] .search-icon{display:none}
+html[data-skin=wall] .search-button,html[data-skin=wall] .search-button:hover{font:400 22px/1.3 var(--w-sans);color:var(--w-pt);padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+html[data-skin=wall] .side-grid{display:flex;flex-wrap:wrap;gap:2px 12px}
+html[data-skin=wall] .category-tab,html[data-skin=wall] .example-chip{padding:0;font:400 15px/1.7 var(--w-sans);color:var(--w-ink);white-space:nowrap}
+html[data-skin=wall] .category-tab span,html[data-skin=wall] .example-chip span{display:none}
+html[data-skin=wall] .category-tab[aria-pressed=true]::before,html[data-skin=wall] .example-chip[aria-pressed=true]::before{content:'('}
+html[data-skin=wall] .category-tab[aria-pressed=true]::after,html[data-skin=wall] .example-chip[aria-pressed=true]::after{content:')'}
+html[data-skin=wall] .examples{font-size:13px}
+html[data-skin=wall] .examples .example-chip{font-size:13px;color:#555}
+html[data-skin=wall] .selection-tray{display:flex;flex-direction:column;gap:8px;padding:0}
+html[data-skin=wall] .selection-tray[hidden]{display:none}
+html[data-skin=wall] .tray-caption{font:11px/1 var(--w-mono);color:var(--w-mute)}
+html[data-skin=wall] .tray-items{display:flex;gap:6px;flex-wrap:wrap}
+html[data-skin=wall] .tray-items img{width:52px;height:52px;object-fit:contain;border:0;background:none}
+html[data-skin=wall] #tray-to-maker{font:300 30px/1 var(--w-sans);color:var(--w-pt);padding:0;text-align:left}
+html[data-skin=wall] #tray-to-maker{font-size:0!important}
+html[data-skin=wall] #tray-to-maker::before{content:'( Make → )';font:300 30px/1 var(--w-sans);color:var(--w-pt)}
+html[data-skin=wall] .main-panel{flex:1;min-width:0;padding:0;overflow:visible;max-height:none}
+html[data-skin=wall] .meme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:34px 22px;margin:0}
+html[data-skin=wall] .meme-tile,html[data-skin=wall] .main-panel .meme-tile,html[data-skin=wall] .meme-tile:hover{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;aspect-ratio:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;overflow:visible}
+html[data-skin=wall] .meme-tile img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border:0;background:none;transition:opacity .15s}
+html[data-skin=wall] .meme-tile .tile-cap{display:none}
+html[data-skin=wall] .meme-tile.selected::before,html[data-skin=wall] .meme-tile.selected::after{position:absolute;top:calc(50% - 64px);font:100 108px/1 var(--w-sans);color:var(--w-pt);pointer-events:none}
+html[data-skin=wall] .meme-tile.selected::before{content:'(';left:-20px}
+html[data-skin=wall] .meme-tile.selected::after{content:')';right:-20px}
+html[data-skin=wall] .load-more{display:block;margin:40px auto 0;font:300 30px/1 var(--w-sans);color:var(--w-pt)}
+html[data-skin=wall] .load-more::before{content:'( '}html[data-skin=wall] .load-more::after{content:' )'}
+
+/* ---- MAKER: the meme in the middle; controls as words ---- */
+html[data-skin=wall] .side-screen[data-screen=maker]{display:flex;flex-direction:column;gap:22px}
+html[data-skin=wall] .side-screen[data-screen=maker][hidden]{display:none}
+html[data-skin=wall] .mode-switch{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0}
+html[data-skin=wall] .mode-switch::before{content:none}
+html[data-skin=wall] .mode-switch button{font:400 15px/1.6 var(--w-sans);padding:0}
+html[data-skin=wall] .mode-switch button[aria-pressed=true]::before{content:'('}html[data-skin=wall] .mode-switch button[aria-pressed=true]::after{content:')'}
+html[data-skin=wall] .work-panel{padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+html[data-skin=wall] .work-panel[hidden]{display:none}
+html[data-skin=wall] .panel-title{display:flex;justify-content:space-between;align-items:baseline;background:none;border:0;padding:0;margin:0}
+html[data-skin=wall] .panel-title h2,html[data-skin=wall] .panel-title h2 b{font:400 11px/1 var(--w-mono);letter-spacing:.08em;color:var(--w-mute);background:none;border:0;padding:0;margin:0;-webkit-text-stroke:0}
+html[data-skin=wall] .panel-title span{font:10px/1 var(--w-mono);color:var(--w-mute);background:none;border:0;padding:0}
+html[data-skin=wall] .source-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+html[data-skin=wall] .source-slot{border:0;background:none;padding:0;box-shadow:none}
+html[data-skin=wall] .source-slot.empty{aspect-ratio:1;color:#c4c4c4;font:200 26px/1 var(--w-sans)}
+html[data-skin=wall] .source-thumb{position:relative;border:0;background:none;box-shadow:none}
+html[data-skin=wall] .source-thumb img{width:100%;aspect-ratio:1;object-fit:contain;border:0;background:none}
+html[data-skin=wall] .source-slot.is-base .source-thumb img{outline:0}
+html[data-skin=wall] .source-slot.is-base .source-name{color:var(--w-pt)}
+html[data-skin=wall] .source-name{font:9px/1.2 var(--w-mono);color:var(--w-mute)}
+html[data-skin=wall] .source-remove{position:absolute;top:-6px;right:-4px;font:14px/1 var(--w-sans);color:var(--w-mute);padding:0}
+html[data-skin=wall] .source-actions,html[data-skin=wall] .actions{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0}
+html[data-skin=wall] .source-actions button,html[data-skin=wall] .actions button{padding:0;font-size:13px}
+html[data-skin=wall] .drop-zone{border:0;border-bottom:1px dashed #ccc;background:none;padding:6px 0;font-size:12px;color:var(--w-mute);text-align:left;border-radius:0}
+html[data-skin=wall] .drawer-tabs{display:flex;gap:12px}
+html[data-skin=wall] .drawer-tabs button{padding:0;font-size:13px}
+html[data-skin=wall] .sticker-drawer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:300px;overflow:auto;padding:0}
+html[data-skin=wall] .sticker-drawer button,html[data-skin=wall] .sticker-drawer .sticker-option{padding:0;border:0;background:none;box-shadow:none}
+html[data-skin=wall] .sticker-drawer img,html[data-skin=wall] .sticker-drawer canvas{width:100%;height:auto;object-fit:contain;background:none;border:0}
+html[data-skin=wall] .layer-list{display:flex;flex-direction:column;gap:2px;font-size:12px}
+html[data-skin=wall] .layer-list button{padding:0;text-align:left;font-size:12px}
+html[data-skin=wall] .layer-actions{display:flex;flex-wrap:wrap;gap:2px 12px}
+html[data-skin=wall] .layer-actions button{padding:0;font-size:12px}
+html[data-skin=wall] .choice-row{display:flex;flex-wrap:wrap;gap:2px 12px}
+html[data-skin=wall] .choice-row button{padding:0;font-size:13px}
+html[data-skin=wall] .swatch{display:none}
+html[data-skin=wall] fieldset legend,html[data-skin=wall] .field-label{font:400 11px/1 var(--w-mono);letter-spacing:.06em;color:var(--w-mute);padding:0;margin:6px 0 4px}
+html[data-skin=wall] .creative-notes summary{font:11px/1 var(--w-mono);color:var(--w-mute);cursor:pointer}
+html[data-skin=wall] .maker-workspace,html[data-skin=wall] .maker-preview-column,html[data-skin=wall] .preview-window{padding:0;margin:0;display:flex;flex-direction:column;align-items:center}
+html[data-skin=wall] .canvas-wrap{width:min(100%,calc(100vh - 210px));aspect-ratio:auto;padding:0;margin:0 auto;display:flex;align-items:center;justify-content:center;min-height:320px}
+html[data-skin=wall] #maker-canvas{width:100%;height:auto;border:0;box-shadow:none;background:none}
+html[data-skin=wall] .preview-empty{background:none;border:0;font:200 64px/1.1 var(--w-sans);color:#d8d8d8;text-align:center;font-size:0}
+html[data-skin=wall] .preview-empty::before{content:'(   )';font:100 160px/1 var(--w-sans);color:#e2e2e2}
+html[data-skin=wall] .source-line{display:none}
+html[data-skin=wall] #finish-button,html[data-skin=wall] #finish-button:hover{margin:18px auto 0;width:auto;padding:0;background:none;border:0;box-shadow:none;font:200 56px/1 var(--w-sans);color:var(--w-pt)}
+html[data-skin=wall] #finish-button b{font:inherit;color:inherit}
+html[data-skin=wall] #finish-button::before{content:'( '}html[data-skin=wall] #finish-button::after{content:' )'}
+html[data-skin=wall] #finish-button:disabled{color:#d8d8d8}
+
+/* ---- RESULT / COMMUNITY: same rules, kept quiet ---- */
+html[data-skin=wall] .result-main{display:flex;flex-direction:column;align-items:center;gap:20px}
+html[data-skin=wall] .result-image{padding:0;border:0;background:none}
+html[data-skin=wall] .result-image img,html[data-skin=wall] #result-image{max-height:calc(100vh - 260px);width:auto;border:0;box-shadow:none;background:none}
+html[data-skin=wall] .result-kind{display:none}
+html[data-skin=wall] .download-actions{justify-content:center}
+html[data-skin=wall] .receipt{font:12px/1.5 var(--w-mono);padding:0}
+html[data-skin=wall] .receipt-head{font:11px/1 var(--w-mono);letter-spacing:.08em;color:var(--w-mute);border:0;background:none}
+html[data-skin=wall] .result-end{display:flex;gap:14px}
+html[data-skin=wall] .result-end button{padding:0}
+html[data-skin=wall] .board-canvas{background:none}
+html[data-skin=wall] .board-head{font:11px/1 var(--w-mono);color:var(--w-mute);background:none;border:0}
+
+/* ---- detail: a white veil, no frame ---- */
+html[data-skin=wall] dialog{border:0;border-radius:0;box-shadow:none;background:var(--w-paper);padding:24px}
+html[data-skin=wall] dialog::backdrop{background:rgba(255,255,255,.92);backdrop-filter:none}
+html[data-skin=wall] .dialog-header{background:none;border:0;padding:0}
+html[data-skin=wall] .dialog-header h2{font:400 11px/1 var(--w-mono);letter-spacing:.08em;color:var(--w-mute);background:none;border:0}
+html[data-skin=wall] .detail-dialog img{border:0;box-shadow:none;background:none}
+html[data-skin=wall] .toast{background:var(--w-ink);color:#fff;border:0;border-radius:0;box-shadow:none;font:13px/1.4 var(--w-sans)}
+
+@media (max-width:900px){
+  html[data-skin=wall] .app-body{flex-direction:column;padding:8px 16px 48px;gap:24px}
+  html[data-skin=wall] .side-panel{position:static;width:auto;max-height:none}
+  html[data-skin=wall] .tab span{font-size:24px}
+  html[data-skin=wall] .home-screen{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));grid-auto-rows:112px;padding:16px}
+  html[data-skin=wall] .home-floater img{height:84px}
+  html[data-skin=wall] .home-pill::before{font-size:56px}
+  html[data-skin=wall] .home-pill.is-find{grid-column:1 / -1;grid-row:2}
+  html[data-skin=wall] .home-pill.is-make{grid-column:1 / -1;grid-row:5}
+  html[data-skin=wall] .home-pill.is-board{grid-column:1 / -1;grid-row:8}
+}
+
+/* ---- second pass: strip leftovers from the default skin ---- */
+html[data-skin=wall] .app-body button,html[data-skin=wall] dialog button,html[data-skin=wall] .app-body .primary{border:0!important;background:none!important;box-shadow:none!important;outline:0}
+html[data-skin=wall] .app-body img,html[data-skin=wall] dialog img{border:0!important;box-shadow:none!important;outline:0!important;border-radius:0!important}
+html[data-skin=wall] .source-thumb,html[data-skin=wall] .tray-thumb,html[data-skin=wall] .detail-image,html[data-skin=wall] .detail-box,html[data-skin=wall] .main-panel,html[data-skin=wall] .original-comparison *{border:0!important;box-shadow:none!important;outline:0!important;background:none!important}
+html[data-skin=wall] :is(h2,h3,.preview-window,.result-image,.side-sub,.panel-title h2)::before{content:none!important}
+html[data-skin=wall] .preview-window::after,html[data-skin=wall] .result-image::after{content:none!important}
+html[data-skin=wall] .side-sub{font:10px/1.4 var(--w-mono);color:var(--w-mute);margin:10px 0 2px;width:100%}
+html[data-skin=wall] #tray-count{background:none;color:var(--w-mute);padding:0}
+html[data-skin=wall] .tab,html[data-skin=wall] .tab span{text-decoration:none!important}
+html[data-skin=wall] .home-pill{-webkit-text-stroke:0!important}
+html[data-skin=wall] .home-pill::before{-webkit-text-stroke:0}
+html[data-skin=wall] .search-button{font-size:0!important}
+html[data-skin=wall] .search-button::before{content:'→';font:300 26px/1 var(--w-sans);color:var(--w-pt)}
+html[data-skin=wall] .drawer-empty,html[data-skin=wall] .layer-list:not(:has(button)){display:none}
+html[data-skin=wall] .tag-pill,html[data-skin=wall] .ellipse-button{background:none!important;border:0!important;box-shadow:none!important;padding:0 6px 0 0;color:var(--w-ink);font:14px/1.6 var(--w-sans)}
+html[data-skin=wall] .detail-dialog h3,html[data-skin=wall] .detail-dialog h2{font:400 22px/1.3 var(--w-sans);color:var(--w-ink);background:none;border:0;-webkit-text-stroke:0}
+html[data-skin=wall] .detail-dialog button:hover,html[data-skin=wall] .tag-pill:hover{color:var(--w-pt)}
+html[data-skin=wall] #download-receipt{padding:0;text-align:left;color:var(--w-pt)}
+html[data-skin=wall] .original-comparison{display:flex;gap:10px;align-items:flex-start}
+html[data-skin=wall] .original-comparison img{width:72px;height:72px;object-fit:contain}
+html[data-skin=wall] .home-pill::before{-webkit-text-fill-color:var(--w-pt);color:var(--w-pt)}
+html[data-skin=wall] .home-pill:hover::before{-webkit-text-fill-color:var(--w-ink)}
+html[data-skin=wall] .side-grid .category-tab,html[data-skin=wall] .side-grid .example-chip{width:auto!important;display:inline-flex;justify-content:flex-start;text-align:left;gap:0}
+
+/* ---- third pass: new structure (detail ×, result, send, community, about) ---- */
+html[data-skin=wall] .home-floater{pointer-events:none;cursor:default}
+html[data-skin=wall] :is(.bar-label,.side-label .bar-label,.detail-box h3,.tab span)::after{content:none}
+html[data-skin=wall] .tab span::after{content:')'!important}
+html[data-skin=wall] .side-label .bar-label::before,html[data-skin=wall] .detail-box h3::before{content:none!important}
+html[data-skin=wall] .side-label{display:none!important}
+html[data-skin=wall] .detail-x{position:absolute;top:8px;right:10px;font:200 30px/1 var(--w-sans)!important;color:var(--w-ink);padding:0}
+html[data-skin=wall] .detail-image{display:flex;justify-content:center;margin:10px 0 18px}
+html[data-skin=wall] .detail-image img{max-height:58vh;max-width:100%;object-fit:contain}
+html[data-skin=wall] .detail-box h3{font:400 11px/1 var(--w-mono)!important;letter-spacing:.08em;color:var(--w-mute)!important}
+html[data-skin=wall] .detail-tags{display:flex;flex-wrap:wrap;gap:2px 12px}
+html[data-skin=wall] .detail-hint{font:12px/1.4 var(--w-sans);color:var(--w-mute);margin:6px 0 0}
+html[data-skin=wall] .detail-cta,html[data-skin=wall] .detail-cta:hover{display:block;margin:22px auto 0;font:300 26px/1.2 var(--w-sans)!important;color:var(--w-pt)!important}
+html[data-skin=wall] .detail-cta::before{content:'( '}html[data-skin=wall] .detail-cta::after{content:' )'}
+html[data-skin=wall] #about-title{font:300 26px/1.4 var(--w-sans)!important;letter-spacing:-.01em;color:var(--w-ink)!important;padding-right:40px}
+html[data-skin=wall] #about-title::before{content:'( '!important;color:var(--w-pt)}html[data-skin=wall] #about-title::after{content:' )';color:var(--w-pt)}
+html[data-skin=wall] .about-body{font:15px/1.9 var(--w-sans);color:#333;background:none!important;border:0!important;max-width:640px}
+html[data-skin=wall] .icon-button{font:200 30px/1 var(--w-sans)!important;color:var(--w-ink)!important}
+html[data-skin=wall] .result-title{margin:0;font:200 44px/1 var(--w-sans);letter-spacing:-.03em;color:var(--w-ink)}
+html[data-skin=wall] .result-main h2.result-title::before{content:'( '!important;color:var(--w-pt)}html[data-skin=wall] .result-title::after{content:' )';color:var(--w-pt)}
+html[data-skin=wall] .send-dests{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+html[data-skin=wall] .send-dests button{font:300 26px/1 var(--w-sans)!important;padding:0;white-space:nowrap}
+html[data-skin=wall] .send-dests button[aria-pressed=true]{color:var(--w-pt)!important}
+html[data-skin=wall] .send-dests button[aria-pressed=true]::before{content:'( '}html[data-skin=wall] .send-dests button[aria-pressed=true]::after{content:' )'}
+html[data-skin=wall] .send-dests button:disabled{color:#d8d8d8!important}
+html[data-skin=wall] .send-actions{display:flex;gap:22px;justify-content:center;margin-top:16px}
+html[data-skin=wall] .send-actions button{font:400 14px/1 var(--w-mono)!important;letter-spacing:.06em;padding:0}
+html[data-skin=wall] .compose-preview{min-height:110px;display:flex;justify-content:center;align-items:center}
+html[data-skin=wall] .compose-preview:empty::before{content:'(   )';font:100 80px/1 var(--w-sans);color:#e2e2e2}
+html[data-skin=wall] .compose-preview img{max-width:100%;max-height:200px}
+html[data-skin=wall] .compose-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-height:340px;overflow:auto}
+html[data-skin=wall] .compose-strip img{width:100%;aspect-ratio:1;object-fit:contain}
+html[data-skin=wall] .compose-strip [aria-pressed=true]{outline:0}
+html[data-skin=wall] .compose-strip [aria-pressed=true] img{opacity:.35}
+html[data-skin=wall] #compose-submit{font:300 30px/1 var(--w-sans)!important;color:var(--w-pt)!important;padding:0;margin-top:10px}
+html[data-skin=wall] #compose-submit::before{content:'( '}html[data-skin=wall] #compose-submit::after{content:' )'}
+html[data-skin=wall] #compose-submit:disabled{color:#d8d8d8!important}
+html[data-skin=wall] .board-post{background:none!important;border:0!important;box-shadow:none!important;padding:0}
+html[data-skin=wall] .board-post .post-image img{border:0!important;box-shadow:none!important}
+html[data-skin=wall] .meme-popup,html[data-skin=wall] .popup-layer{display:none!important}
+html[data-skin=wall] .ready-note{font:10px var(--w-mono);color:var(--w-mute)}
+html[data-skin=wall] .layer-chip img{width:44px;height:44px;object-fit:contain}
+html[data-skin=wall] .layer-chip[aria-pressed=true] img{opacity:.4}
+html[data-skin=wall] .toast{background:none!important;color:var(--w-pt)!important;font:300 18px/1.3 var(--w-sans)!important}
+html[data-skin=wall] #about-title{-webkit-text-fill-color:var(--w-ink)!important;font-weight:300!important}
+html[data-skin=wall] dialog .about-body,html[data-skin=wall] dialog p{font:15px/1.9 var(--w-sans)!important;-webkit-text-fill-color:#333}
+html[data-skin=wall] dialog :is(h2,h3,p,span,b){-webkit-text-stroke:0!important;text-shadow:none!important}
+
+/* =====================================================================
+   v3 — 같은 정체성(흰 종이 · 가는 선 · 괄호)을 유지하면서 바탕을 '핀을 꽂는 벽'으로.
+   글꼴은 한 가지(--w-sans)만 쓴다. 화면 글자는 영어(lang.js), 해시태그·짤 문구는 그대로.
+   ===================================================================== */
+:root{--w-mono:var(--w-sans);--w-paper:#f3f2ee;--w-line:rgba(17,17,17,.07)}
+html[data-skin=wall] body{background-color:var(--w-paper);background-image:linear-gradient(var(--w-line) 1px,transparent 1px),linear-gradient(90deg,var(--w-line) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+html[data-skin=wall] .site-header{background:rgba(243,242,238,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--w-ink)}
+html[data-skin=wall] *,html[data-skin=wall] *::before,html[data-skin=wall] *::after{font-family:var(--w-sans)!important}
+/* the memes are pinned to the wall: white paper edge + one pink pin */
+html[data-skin=wall] .meme-tile img,html[data-skin=wall] .board-post .post-image img{background:#fff}
+/* header: four words in parentheses, the current page in pink */
+html[data-skin=wall][data-screen=finder] .tab[data-action=finder] span,
+html[data-skin=wall][data-screen=maker] .tab[data-action=maker] span,
+html[data-skin=wall][data-screen=result] .tab[data-action=maker] span,
+html[data-skin=wall][data-screen=community] .tab[data-action=community] span{color:var(--w-pt)}
+html[data-skin=wall]:not([data-screen=home]) .tab span{font-size:24px}
+html[data-skin=wall]:not([data-screen=home]) .tab[data-action=about] span{font-size:24px}
+/* community: drag a meme from the strip onto the wall */
+html[data-skin=wall] .compose-strip button,html[data-skin=wall] .compose-preview img{cursor:grab}
+html[data-skin=wall] .board-canvas.is-drop{outline:1px dashed var(--w-pt);outline-offset:-6px}
+html[data-skin=wall] .app-body :is(.work-panel,.side-panel,.sticker-drawer,.preview-window,.panel-title,.source-slots,.layer-panel){background:transparent!important;background-image:none!important}
+
+/* =====================================================================
+   v4 — 아카이브 카탈로그 (레퍼런스: 작품 목록 책 · 인덱스 카탈로그 · UFO 사진 포스터 · fig. 도판 목록)
+   - 레이아웃은 그대로. 정체성(종이 · 가는 선 · 괄호)은 유지.
+   - 글꼴은 타자기 같은 고정폭 한 가지만.
+   - 짤마다 도판 번호 (fig. 01)와 점선 행. 번호는 화면에 놓인 순서일 뿐, 짤 ID(M-코드)가 아니다.
+   - 첫 화면은 짤을 단어처럼 늘어놓은 한 문장: “ 짤, 짤, 짤 … ”.
+   - 책등처럼 세로로 쓴 표제.
+   ===================================================================== */
+:root{--w-sans:'SF Mono','Menlo','Consolas','DejaVu Sans Mono','Liberation Mono','Apple SD Gothic Neo','Noto Sans KR',monospace;--w-paper:#f1f0eb;--w-rule:#111;--w-dot:rgba(17,17,17,.55)}
+html[data-skin=wall] body{background-color:var(--w-paper);background-image:none;font-size:13px;letter-spacing:-.01em}
+html[data-skin=wall] .site-header{background:var(--w-paper);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--w-rule)}
+html[data-skin=wall] .brand-word{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase}
+html[data-skin=wall] .brand-word::after{content:'  —  an index of situational language';font-weight:400;letter-spacing:.02em;text-transform:none;color:#666}
+html[data-skin=wall] .tab span,html[data-skin=wall]:not([data-screen=home]) .tab span,html[data-skin=wall]:not([data-screen=home]) .tab[data-action=about] span{font-weight:400;font-size:18px;letter-spacing:-.02em}
+
+/* spine: a vertical title on the left, the page name on the right (like a catalogue cover) */
+html[data-skin=wall] body::after{content:'MEMEsARCHIVE  ·  2026  ·  Digital situational language';position:fixed;left:9px;bottom:28px;writing-mode:vertical-rl;transform:rotate(180deg);font:400 10px/1 var(--w-sans);letter-spacing:.14em;text-transform:uppercase;color:#666;pointer-events:none;z-index:40}
+html[data-skin=wall] body::before{position:fixed;right:9px;top:50%;writing-mode:vertical-rl;font:400 10px/1 var(--w-sans);letter-spacing:.14em;text-transform:uppercase;color:#666;pointer-events:none;z-index:40}
+html[data-skin=wall][data-screen=home] body::before{content:'Index — Finder, Maker, Community.'}
+html[data-skin=wall][data-screen=finder] body::before{content:'Finder — figures, in order of display'}
+html[data-skin=wall][data-screen=maker] body::before{content:'Maker — pieces, cut and pasted'}
+html[data-skin=wall][data-screen=result] body::before{content:'Plate — my situational language'}
+html[data-skin=wall][data-screen=community] body::before{content:'Community — pinned by visitors'}
+
+/* home: the memes read as one sentence — “ meme, meme, meme … ” */
+html[data-skin=wall] .home-floater{position:relative}
+html[data-skin=wall] .home-floater:nth-child(7n+4)::after{content:',';position:absolute;right:-13px;bottom:6px;font:400 40px/1 var(--w-sans);color:var(--w-ink)}
+html[data-skin=wall] .home-floater:first-child::before{content:'“';position:absolute;left:-26px;top:-4px;font:400 54px/1 var(--w-sans);color:var(--w-ink)}
+html[data-skin=wall] .home-floater:last-child::after{content:'”.';position:absolute;right:-40px;bottom:2px;font:400 46px/1 var(--w-sans);color:var(--w-ink)}
+html[data-skin=wall] .home-pill::before{font-weight:300;letter-spacing:-.06em}
+html[data-skin=wall] .home-pill.is-find::before,html[data-skin=wall] .home-pill.is-make::before{font-size:74px}
+html[data-skin=wall] .home-pill.is-board::before{font-size:46px}
+
+/* finder: a numbered plate list with dotted rows */
+html[data-skin=wall] .side-panel{border-right:1px solid var(--w-rule)!important;padding-right:24px}
+html[data-skin=wall] :is(.side-sub,.bar-label,.field-label,legend){text-transform:uppercase;letter-spacing:.08em;font-size:10px!important;color:#666}
+html[data-skin=wall] .meme-grid{counter-reset:fig;gap:0 20px;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+html[data-skin=wall] .meme-tile,html[data-skin=wall] .main-panel .meme-tile,html[data-skin=wall] .meme-tile:hover{counter-increment:fig;padding:24px 0 16px!important;border-top:1px dotted var(--w-dot)!important}
+html[data-skin=wall] .meme-tile .tile-cap{display:block!important;position:absolute;top:6px;left:0;font-size:0!important;background:none!important;padding:0;margin:0;border:0}
+html[data-skin=wall] .meme-tile .tile-cap *{display:none}
+html[data-skin=wall] .meme-tile .tile-cap::before{content:'(fig. ' counter(fig,decimal-leading-zero) ')';font:400 10px/1 var(--w-sans);letter-spacing:.02em;color:#555}
+html[data-skin=wall] .meme-tile:hover .tile-cap::before,html[data-skin=wall] .meme-tile.selected .tile-cap::before{color:var(--w-pt)}
+html[data-skin=wall] .meme-tile img,html[data-skin=wall] .board-post .post-image img{background:none}
+
+/* detail: a single plate with its caption; tags read as a list “#a, #b, #c.” */
+html[data-skin=wall] dialog{background:var(--w-paper)!important;border:1px solid var(--w-rule)!important}
+html[data-skin=wall] .detail-dialog .detail-image{border-bottom:1px dotted var(--w-dot);padding-bottom:14px}
+html[data-skin=wall] .detail-dialog .detail-box h3{text-transform:uppercase;letter-spacing:.1em;font-size:10px!important;color:#666}
+html[data-skin=wall] .tag-pill::after{content:','}
+html[data-skin=wall] .tag-pill:last-child::after{content:'.'}
+
+/* maker / result / community: thin rules instead of boxes */
+html[data-skin=wall] .side-panel .work-panel{border-top:1px dotted var(--w-dot)!important;padding-top:10px!important}
+html[data-skin=wall] .side-panel .work-panel:first-of-type{border-top:0!important}
+html[data-skin=wall] #maker-canvas,html[data-skin=wall] #result-image{border:1px solid var(--w-rule)!important;box-shadow:none!important;background:#fff}
+html[data-skin=wall] .result-title::after{display:block;margin-top:6px;content:'plate 1 — made in Maker';font:400 10px/1 var(--w-sans);letter-spacing:.12em;text-transform:uppercase;color:#666}
+html[data-skin=wall] .board-list{counter-reset:pin;background-color:transparent!important;background-image:radial-gradient(var(--w-dot) .7px,transparent .8px)!important;background-size:16px 16px!important}
+html[data-skin=wall] .board-post{counter-increment:pin}
+html[data-skin=wall] .board-post .post-image{position:relative}
+html[data-skin=wall] .board-post .post-image::before{content:'(no. ' counter(pin,decimal-leading-zero) ')';position:absolute;top:-14px;left:0;font:400 10px/1 var(--w-sans);color:#555;pointer-events:none}
+html[data-skin=wall] .side-panel .compose-strip{gap:6px}
+html[data-skin=wall] .toast{background:var(--w-paper)!important;border:1px solid var(--w-rule)!important;color:var(--w-ink)!important;border-radius:0!important;box-shadow:none!important;font:400 12px var(--w-sans)!important}
+html[data-skin=wall] .category-tab,html[data-skin=wall] .example-chip{font-size:12px;line-height:1.9;white-space:normal;text-align:left}
+html[data-skin=wall] .home-screen .skin-switch{grid-column:1 / -1;justify-self:start}
+html[data-skin=wall] .detail-dialog .detail-image img{max-height:46vh!important}
+html[data-skin=wall] .detail-cta,html[data-skin=wall] .detail-cta:hover{font-size:22px!important;line-height:1.2!important}
+html[data-skin=wall] .sticker-option.is-picked::after{font:400 11px/1.2 var(--w-sans);background:rgba(17,17,17,.6)}
+html[data-skin=wall] .send-dests button{white-space:nowrap}
+
+/* =====================================================================
+   v5 — 가장자리 세로 글자 없앰 · 재료 칸 정렬 · 글자 테두리 대신 hover 색 변화 · About 정렬
+   ===================================================================== */
+html[data-skin=wall] body::before,html[data-skin=wall] body::after{content:none!important;display:none!important}
+
+/* Maker sources: square thumbs on one line, labels centred under them with the same breathing room */
+html[data-skin=wall] .source-slots{gap:22px 16px!important;align-items:start}
+html[data-skin=wall] .source-slot{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;min-width:0}
+html[data-skin=wall] .source-thumb{position:relative;width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+html[data-skin=wall] .source-thumb img{width:100%;height:100%;object-fit:contain}
+html[data-skin=wall] .source-remove{position:absolute!important;top:-10px;right:-8px;font-size:13px!important;line-height:1!important}
+html[data-skin=wall] .source-base,html[data-skin=wall] .source-base:hover{display:block;width:100%;margin:0;padding:0;font:400 11px/1.35 var(--w-sans)!important;text-align:center;white-space:nowrap;letter-spacing:0;color:var(--w-ink)}
+html[data-skin=wall] .source-base:hover{color:var(--w-pt)}
+html[data-skin=wall] .source-slot.is-base .source-base{color:var(--w-pt)}
+html[data-skin=wall] .source-slots + *,html[data-skin=wall] #source-add,html[data-skin=wall] .source-actions{margin-top:22px}
+
+/* pink words: no outline; they change colour on hover instead */
+html[data-skin=wall] :is(.detail-cta,#finish-button,.home-pill,.result-title,.send-dests button,#compose-submit),
+html[data-skin=wall] :is(.detail-cta,#finish-button,.home-pill,.result-title,.send-dests button,#compose-submit) *,
+html[data-skin=wall] :is(.detail-cta,#finish-button,.home-pill,.send-dests button,#compose-submit)::before,
+html[data-skin=wall] :is(.detail-cta,#finish-button,.home-pill,.send-dests button,#compose-submit)::after{-webkit-text-stroke:0!important;text-shadow:none!important;paint-order:normal}
+html[data-skin=wall] .detail-cta,html[data-skin=wall] #finish-button:not(:disabled){color:var(--w-pt)!important;-webkit-text-fill-color:var(--w-pt)!important;transition:color .15s,-webkit-text-fill-color .15s,letter-spacing .2s}
+html[data-skin=wall] .detail-cta:hover,html[data-skin=wall] #finish-button:not(:disabled):hover{color:var(--w-ink)!important;-webkit-text-fill-color:var(--w-ink)!important;letter-spacing:.04em}
+html[data-skin=wall] .detail-cta:hover::before,html[data-skin=wall] .detail-cta:hover::after,html[data-skin=wall] #finish-button:not(:disabled):hover::before,html[data-skin=wall] #finish-button:not(:disabled):hover::after{color:var(--w-pt);-webkit-text-fill-color:var(--w-pt)}
+html[data-skin=wall] #finish-button,html[data-skin=wall] #finish-button:hover{font-weight:300}
+
+/* About: one left edge for title and text, × aligned to the first line, the same mono voice */
+html[data-skin=wall] #about-dialog{width:min(760px,calc(100vw - 48px))!important;max-width:none}
+html[data-skin=wall] #about-dialog .dialog-inner{padding:40px 48px 44px!important}
+html[data-skin=wall] #about-dialog .dialog-header{display:grid!important;grid-template-columns:1fr auto;align-items:start;gap:24px;margin:0 0 28px!important;padding:0 0 24px!important;border-bottom:1px dotted var(--w-dot)!important}
+html[data-skin=wall] #about-title{margin:0!important;padding:0!important;font:400 22px/1.5 var(--w-sans)!important;letter-spacing:-.02em;text-indent:-2ch;padding-left:2ch!important}
+html[data-skin=wall] #about-dialog .icon-button{position:static!important;margin:4px 0 0!important;font:400 20px/1 var(--w-sans)!important}
+html[data-skin=wall] dialog#about-dialog .about-body{margin:0!important;padding:0!important;max-width:none;font:400 14px/1.85 var(--w-sans)!important;letter-spacing:-.01em;color:#333}
+/* send: each choice in parentheses, like every other action */
+html[data-skin=wall] .send-dests button::before{content:'( ';color:var(--w-pt)}
+html[data-skin=wall] .send-dests button::after{content:' )';color:var(--w-pt)}
+html[data-skin=wall] .send-dests{gap:28px!important}
+html[data-skin=wall] .send-dests button:not(:disabled):hover{color:var(--w-pt)!important}
+html[data-skin=wall] .send-dests button{display:inline-block!important;white-space:pre!important;width:auto!important}
