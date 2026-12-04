@@ -7,6 +7,7 @@ import { loadLibrary } from './library.js';
 import { initCommunity } from './community.js';
 import { initSend } from './send.js';
 import { initPopups } from './popups.js';
+import { initScreensaver } from './screensaver.js';
 import { startEnglish } from './lang.js';
 import { attachStickerEditor } from './sticker-editor.js';
 import { DEFAULT_OPTIONS, aiRecipe, inputSignature, checkHealth, prepareSourceImage, buildMakeForm, requestMake, base64ToBlob, generationLabel } from './ai-client.js';
@@ -475,6 +476,7 @@ refreshLibrary();
 const community=initCommunity({toast,showScreen,getResultCanvas:()=>state.receipt?.imageCanvas||null});
 const sender=initSend({$,toast,getReceipt:()=>state.receipt,downloadCanvas,onHome:()=>reset('home'),onCommunity:()=>{showScreen('community');toast('게시판에 붙였어요. 끌어서 원하는 자리로 옮겨보세요.');},onSent:()=>{$('edit-result').disabled=true;$('edit-result').title='보낸 짤은 다시 편집할 수 없어요';}});
 const popups=initPopups({getScreen:()=>state.screen});
+initScreensaver({onWake:()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());popups?.clear();showScreen('home');}});
 const exampleLabels={'after-exam':'#시험끝 #멍함','no-battery':'#방전 #답장은내일',friday:'#금요일 #텐션',knowing:'#눈빛교환',secret:'#우리끼리비밀',overload:'#머리과부하'};
 function renderTagList(){$('examples').innerHTML=popularTags(40).map(({tag,count})=>`<button class="example-chip tag-chip" data-tag="${escape(tag)}">#${escape(tag)}<span>${count}</span></button>`).join('')
   +'<p class="side-sub">상황 예시</p>'+EXAMPLES.map(e=>`<button class="example-chip" data-example="${e.id}" title="${escape(e.text)}">${escape(exampleLabels[e.id])}</button>`).join('');}
@@ -509,5 +511,5 @@ window.addEventListener('pagehide',e=>{if(!e.persisted){releaseImageCache([...lo
 window.addEventListener('beforeunload',e=>{if(ai.status==='loading'){e.preventDefault();e.returnValue='';}});
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',()=>{if(dialog.contains($('toast')))document.body.appendChild($('toast'));});
 {const ck=$('fly-clock');const tick=()=>{if(ck)ck.textContent=new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'});};tick();setInterval(tick,30000);}
-setSkin(savedSkin());if(document.documentElement.dataset.skin==='wall')startEnglish();renderShelf();syncControls();showScreen('home');
+/* 디자인은 3안(짤 벽)으로 고정 */setSkin('wall');if(document.documentElement.dataset.skin==='wall')startEnglish();renderShelf();syncControls();showScreen('home');
 $('boot-warning')?.remove(); // Scripts are running; the file:// warning is not needed.

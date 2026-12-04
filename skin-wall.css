@@ -27,7 +27,7 @@ html[data-skin=wall] .app-body input:focus,html[data-skin=wall] .app-body textar
 html[data-skin=wall] .app-body :focus-visible,html[data-skin=wall] .site-header :focus-visible{outline:2px solid var(--w-pt);outline-offset:3px}
 
 /* ---- what the wall does not need: explanations, decorations ---- */
-html[data-skin=wall] .fly-ticker,html[data-skin=wall] .fly-pagehead,html[data-skin=wall] .fly-taskbar,html[data-skin=wall] .flyer-home,html[data-skin=wall] .popup-layer,
+html[data-skin=wall] .fly-ticker,html[data-skin=wall] .fly-pagehead,html[data-skin=wall] .fly-taskbar,html[data-skin=wall] .flyer-home,
 html[data-skin=wall] .note,html[data-skin=wall] .side-note,html[data-skin=wall] .side-label,html[data-skin=wall] .side-status,html[data-skin=wall] .header-tagline,
 html[data-skin=wall] .collection-note,html[data-skin=wall] .count-bubble,html[data-skin=wall] .mode-ribbon,html[data-skin=wall] .preview-context,
 html[data-skin=wall] .home-title,html[data-skin=wall] .home-sub,html[data-skin=wall] .home-or,html[data-skin=wall] .receipt-disclaimer,html[data-skin=wall] .board-hint,
@@ -244,7 +244,6 @@ html[data-skin=wall] #compose-submit::before{content:'( '}html[data-skin=wall] #
 html[data-skin=wall] #compose-submit:disabled{color:#d8d8d8!important}
 html[data-skin=wall] .board-post{background:none!important;border:0!important;box-shadow:none!important;padding:0}
 html[data-skin=wall] .board-post .post-image img{border:0!important;box-shadow:none!important}
-html[data-skin=wall] .meme-popup,html[data-skin=wall] .popup-layer{display:none!important}
 html[data-skin=wall] .ready-note{font:10px var(--w-mono);color:var(--w-mute)}
 html[data-skin=wall] .layer-chip img{width:44px;height:44px;object-fit:contain}
 html[data-skin=wall] .layer-chip[aria-pressed=true] img{opacity:.4}
@@ -383,3 +382,27 @@ html[data-skin=wall] .send-dests button::after{content:' )';color:var(--w-pt)}
 html[data-skin=wall] .send-dests{gap:28px!important}
 html[data-skin=wall] .send-dests button:not(:disabled):hover{color:var(--w-pt)!important}
 html[data-skin=wall] .send-dests button{display:inline-block!important;white-space:pre!important;width:auto!important}
+
+/* v6 — 배경색 #F6F6F5 (2026-12-02) */
+:root{--w-paper:#f6f6f5}
+html[data-skin=wall] body{background-color:#f6f6f5}
+
+/* v7 — pop-up windows in the wall style (1안·2안의 팝업을 3안 말투로) + screensaver */
+html[data-skin=wall] .meme-popup{width:var(--w,210px);background:var(--w-paper);border:1px solid var(--w-ink);border-image:none;border-radius:0;box-shadow:4px 4px 0 var(--w-pt);font-family:var(--w-mono)}
+html[data-skin=wall] .meme-popup-bar{background:var(--w-ink);background-image:none;color:var(--w-paper);-webkit-text-stroke:0;font:500 10px/1 var(--w-mono);padding:5px 6px 5px 8px;letter-spacing:.02em}
+html[data-skin=wall] .meme-popup-bar span:first-child:not(:empty)::before{content:'( '}html[data-skin=wall] .meme-popup-bar span:first-child:not(:empty)::after{content:' )'}
+html[data-skin=wall] .meme-popup-x,html[data-skin=wall] .meme-popup-x:hover{width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;color:var(--w-paper);font:500 14px/1 var(--w-mono);padding:0 2px;cursor:pointer}
+html[data-skin=wall] .meme-popup-x:hover{color:var(--w-pt)}
+html[data-skin=wall] .meme-popup-body{padding:8px;gap:8px;align-items:stretch}
+html[data-skin=wall] .meme-popup-copy{font:500 13px/1.3 var(--w-mono);color:var(--w-pt);-webkit-text-stroke:0;text-shadow:none;text-align:left}
+html[data-skin=wall] .meme-popup-body img{border:0;border-radius:0;box-shadow:none;background:#fff}
+.saver-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
+.saver-layer[hidden]{display:none}
+html.saver-on{cursor:none}
+.saver-layer .meme-popup.is-saver{position:absolute;left:var(--x);top:var(--y);width:var(--w,210px);transform:rotate(var(--tilt,0deg));pointer-events:none;animation:saver-in .18s ease-out both}
+.saver-layer .meme-popup.is-saver .meme-popup-body img{aspect-ratio:auto;max-height:260px;object-fit:cover}
+.saver-layer .meme-popup.leave-right,.saver-layer .meme-popup.leave-left{transition:transform .7s cubic-bezier(.6,0,.3,1) var(--delay,0ms)}
+.saver-layer .meme-popup.leave-right{transform:translateX(calc(100vw + 100%)) rotate(var(--tilt,0deg))}
+.saver-layer .meme-popup.leave-left{transform:translateX(calc(-100vw - 100%)) rotate(var(--tilt,0deg))}
+@keyframes saver-in{from{transform:scale(.6) rotate(var(--tilt,0deg));opacity:0}to{transform:scale(1) rotate(var(--tilt,0deg));opacity:1}}
+@media(prefers-reduced-motion:reduce){.saver-layer .meme-popup.is-saver{animation:none}.saver-layer .meme-popup.leave-right,.saver-layer .meme-popup.leave-left{transition:none}}
