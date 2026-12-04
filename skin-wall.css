@@ -387,22 +387,37 @@ html[data-skin=wall] .send-dests button{display:inline-block!important;white-spa
 :root{--w-paper:#f6f6f5}
 html[data-skin=wall] body{background-color:#f6f6f5}
 
-/* v7 — pop-up windows in the wall style (1안·2안의 팝업을 3안 말투로) + screensaver */
-html[data-skin=wall] .meme-popup{width:var(--w,210px);background:var(--w-paper);border:1px solid var(--w-ink);border-image:none;border-radius:0;box-shadow:4px 4px 0 var(--w-pt);font-family:var(--w-mono)}
-html[data-skin=wall] .meme-popup-bar{background:var(--w-ink);background-image:none;color:var(--w-paper);-webkit-text-stroke:0;font:500 10px/1 var(--w-mono);padding:5px 6px 5px 8px;letter-spacing:.02em}
-html[data-skin=wall] .meme-popup-bar span:first-child:not(:empty)::before{content:'( '}html[data-skin=wall] .meme-popup-bar span:first-child:not(:empty)::after{content:' )'}
-html[data-skin=wall] .meme-popup-x,html[data-skin=wall] .meme-popup-x:hover{width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;color:var(--w-paper);font:500 14px/1 var(--w-mono);padding:0 2px;cursor:pointer}
+/* v8 — pop-up windows like the About window (paper box, thin black line, ( title ), dotted rule, image) + screensaver */
+html[data-skin=wall] .meme-popup{width:360px;background:var(--w-paper);border:1px solid var(--w-ink);border-image:none;border-radius:0;box-shadow:none;font-family:var(--w-mono);padding:26px 28px 28px;animation:none}
+html[data-skin=wall] .meme-popup-bar{position:absolute;top:18px;right:18px;background:none;padding:0;cursor:move}
+html[data-skin=wall] .meme-popup-bar span{display:none}
+html[data-skin=wall] .meme-popup-x,html[data-skin=wall] .meme-popup-x:hover{width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;color:var(--w-ink);font:500 20px/1 var(--w-mono);padding:0}
 html[data-skin=wall] .meme-popup-x:hover{color:var(--w-pt)}
-html[data-skin=wall] .meme-popup-body{padding:8px;gap:8px;align-items:stretch}
-html[data-skin=wall] .meme-popup-copy{font:500 13px/1.3 var(--w-mono);color:var(--w-pt);-webkit-text-stroke:0;text-shadow:none;text-align:left}
-html[data-skin=wall] .meme-popup-body img{border:0;border-radius:0;box-shadow:none;background:#fff}
+html[data-skin=wall] .meme-popup-body{padding:0;gap:0;align-items:stretch}
+html[data-skin=wall] .meme-popup-copy{display:block;font:500 20px/1.35 var(--w-mono);color:var(--w-ink);-webkit-text-stroke:0;text-shadow:none;text-align:left;padding:0 28px 16px 0;margin-bottom:16px;border-bottom:1px dotted var(--w-ink)}
+html[data-skin=wall] .meme-popup-copy::before{content:'( '}html[data-skin=wall] .meme-popup-copy::after{content:' )'}
+html[data-skin=wall] .meme-popup-body img{border:0;border-radius:0;box-shadow:none;background:#fff;aspect-ratio:4/3;object-fit:cover}
 .saver-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
 .saver-layer[hidden]{display:none}
 html.saver-on{cursor:none}
-.saver-layer .meme-popup.is-saver{position:absolute;left:var(--x);top:var(--y);width:var(--w,210px);transform:rotate(var(--tilt,0deg));pointer-events:none;animation:saver-in .18s ease-out both}
-.saver-layer .meme-popup.is-saver .meme-popup-body img{aspect-ratio:auto;max-height:260px;object-fit:cover}
-.saver-layer .meme-popup.leave-right,.saver-layer .meme-popup.leave-left{transition:transform .7s cubic-bezier(.6,0,.3,1) var(--delay,0ms)}
-.saver-layer .meme-popup.leave-right{transform:translateX(calc(100vw + 100%)) rotate(var(--tilt,0deg))}
-.saver-layer .meme-popup.leave-left{transform:translateX(calc(-100vw - 100%)) rotate(var(--tilt,0deg))}
-@keyframes saver-in{from{transform:scale(.6) rotate(var(--tilt,0deg));opacity:0}to{transform:scale(1) rotate(var(--tilt,0deg));opacity:1}}
-@media(prefers-reduced-motion:reduce){.saver-layer .meme-popup.is-saver{animation:none}.saver-layer .meme-popup.leave-right,.saver-layer .meme-popup.leave-left{transition:none}}
+html.saver-on .popup-layer{visibility:hidden!important}
+.saver-paper{position:absolute;inset:0;background:var(--w-paper,#f6f6f5);opacity:0}
+.saver-ground,.saver-end{position:absolute;inset:0;display:grid;place-items:center}
+.saver-ground{visibility:hidden}.saver-ground.is-on{visibility:visible}
+.saver-end{background:var(--w-pt,#e4007f);opacity:0}
+.saver-layer.is-magenta .saver-end{opacity:1}
+.saver-menu{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,3vh,34px);font:300 clamp(40px,6vw,84px)/1 var(--w-sans,monospace);color:var(--w-pt,#e4007f);letter-spacing:-.06em}
+.saver-menu span{display:block;transform-origin:0 0;white-space:nowrap}
+.saver-end .saver-menu{color:#fff}
+.saver-end.half-top{clip-path:inset(0 0 50% 0)}
+.saver-end.half-bottom{clip-path:inset(50% 0 0 0)}
+html .saver-hide{visibility:hidden!important}
+.saver-stack{position:absolute;inset:0}
+.saver-pop{position:absolute;width:var(--w,400px);background:var(--w-paper,#f6f6f5);border:1px solid var(--w-ink,#111);padding:clamp(18px,2vw,28px);font-family:var(--w-mono,monospace);color:var(--w-ink,#111)}
+.saver-pop-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px dotted currentColor}
+.saver-pop-head p{margin:0;font:500 clamp(15px,1.4vw,22px)/1.35 var(--w-mono,monospace)}
+.saver-pop-head span{font:500 20px/1 var(--w-mono,monospace)}
+.saver-pop-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.saver-pop-tint{position:absolute;inset:-1px;background:var(--w-pt,#e4007f);opacity:0;pointer-events:none}
+
+.saver-pop.is-featured .saver-pop-img img{aspect-ratio:16/9}
