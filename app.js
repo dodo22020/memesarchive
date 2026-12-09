@@ -4,7 +4,7 @@ import { renderComposition, renderReceipt, downloadCanvas, releaseImageCache, ge
 import { loadLocalImages, releaseLocalImage } from './intake.js';
 import { AI_LIMITS, AI_ROLES, roleById, COMBINE_MODES, SCENE_ACTIONS, AI_TEMPLATES, AI_STYLES, SCENE_SUBJECT_ROLES, templateById, styleById, modeById, sceneActionById } from './ai-roles.js';
 import { loadLibrary } from './library.js';
-import { initCommunity } from './community.js';
+import { initCommunity, rememberMade } from './community.js';
 import { initSend } from './send.js';
 import { initPopups } from './popups.js';
 import { initScreensaver } from './screensaver.js';
@@ -269,7 +269,7 @@ function finishAi(){
   showScreen('result');
 }
 function showResultChrome(r){
-  sender?.reset(r);$('edit-result').disabled=false;$('edit-result').title='';
+  rememberMade(r.imageCanvas);sender?.reset(r);$('edit-result').disabled=false;$('edit-result').title='';
   const g=r.generation,kind=r.scene?'sticker':g?.ready?'ready':g?(g.mock?'mock':'ai'):'collage';
   $('result-kind').textContent={collage:'브라우저 콜라주',ai:'AI 합성',mock:'MOCK · 실제 AI 아님',sticker:'스티커 합성',ready:'작가 제작 기성품'}[kind];$('result-kind').dataset.kind=kind;
   $('download-raw').hidden=kind!=='ai'&&kind!=='mock';$('download-raw').textContent=g?.mock?'모의 원본 저장':'AI 원본 저장';
@@ -462,7 +462,7 @@ $('layer-list').addEventListener('click',e=>{const b=e.target.closest('[data-sel
 $('layer-actions').addEventListener('click',e=>{const b=e.target.closest('[data-layer-action]');if(b)layerAction(b.dataset.layerAction);});
 $('layer-scale').addEventListener('input',e=>{const l=selectedLayer();if(l){updateLayer(l.uid,{scale:Number(e.target.value)});$('layer-scale-value').textContent=`${Math.round(l.scale*100)}%`;}});
 $('layer-rotate').addEventListener('input',e=>{const l=selectedLayer();if(l){updateLayer(l.uid,{rotation:Number(e.target.value)});$('layer-rotate-value').textContent=`${l.rotation}°`;}});
-$('ready-shelf').addEventListener('click',e=>{const b=e.target.closest('[data-ready]');if(b){state.readyId=b.dataset.ready;renderReadyShelf();updatePreview();}});
+$('ready-shelf')?.addEventListener('click',e=>{const b=e.target.closest('[data-ready]');if(b){state.readyId=b.dataset.ready;renderReadyShelf();updatePreview();}});
 attachStickerEditor($('maker-canvas'),{
   getGeometry:()=>state.mode==='sticker'?getStickerGeometry($('maker-canvas')):null,
   getLayer:uid=>sticker.layers.find(l=>l.uid===uid),
@@ -474,7 +474,7 @@ attachStickerEditor($('maker-canvas'),{
 $('maker-canvas').addEventListener('keydown',e=>{if(state.mode==='sticker'&&sticker.selected&&(e.key==='Delete'||e.key==='Backspace')){e.preventDefault();layerAction('delete');}});
 refreshLibrary();
 const community=initCommunity({toast,showScreen,getResultCanvas:()=>state.receipt?.imageCanvas||null});
-const sender=initSend({$,toast,getReceipt:()=>state.receipt,downloadCanvas,onHome:()=>reset('home'),onCommunity:()=>{showScreen('community');toast('게시판에 붙였어요. 끌어서 원하는 자리로 옮겨보세요.');},onSent:()=>{$('edit-result').disabled=true;$('edit-result').title='보낸 짤은 다시 편집할 수 없어요';}});
+const sender=initSend({$,toast,getReceipt:()=>state.receipt,downloadCanvas,onCommunity:()=>{showScreen('community');toast('게시판에 붙였어요. 끌어서 원하는 자리로 옮겨보세요.');},onSent:()=>{$('edit-result').disabled=true;$('edit-result').title='보낸 짤은 다시 편집할 수 없어요';}});
 const popups=initPopups({getScreen:()=>state.screen});
 {const toHome=()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());popups?.clear();if(state.screen!=='home')showScreen('home');};initScreensaver({onStart:toHome,onWake:toHome});}
 const exampleLabels={'after-exam':'#시험끝 #멍함','no-battery':'#방전 #답장은내일',friday:'#금요일 #텐션',knowing:'#눈빛교환',secret:'#우리끼리비밀',overload:'#머리과부하'};

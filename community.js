@@ -15,6 +15,23 @@ export function formatStamp(iso) {
   return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+// Memes made in Maker on this computer, newest first, for the "만든 것들" list.
+const MADE_KEY = 'jjal-made', MADE_MAX = 24;
+export function readMade() { try { return JSON.parse(localStorage.getItem(MADE_KEY) || '[]'); } catch { return []; } }
+export function rememberMade(canvas) {
+  if (!canvas) return;
+  try {
+    const max = 700, scale = Math.min(1, max / Math.max(canvas.width, canvas.height));
+    const c = document.createElement('canvas'); c.width = Math.round(canvas.width * scale); c.height = Math.round(canvas.height * scale);
+    c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+    const image = c.toDataURL('image/jpeg', 0.85);
+    const list = readMade().filter(m => m.image !== image);
+    let next = [{ id: String(Date.now()), image }, ...list].slice(0, MADE_MAX);
+    // If storage is full, drop the oldest until it fits.
+    while (next.length) { try { localStorage.setItem(MADE_KEY, JSON.stringify(next)); break; } catch { next = next.slice(0, -1); } }
+  } catch { /* canvas or storage blocked */ }
+}
+
 export function initCommunity({ toast, showScreen, getResultCanvas }) {
   let mode = 'server';
   let draft = null; // { memeId } | { image }
@@ -127,12 +144,23 @@ export function initCommunity({ toast, showScreen, getResultCanvas }) {
     const src = next?.memeId ? memePath(next.memeId) : next?.image;
     $('compose-preview').innerHTML = src ? `<img src="${esc(src)}" alt="${esc(label || '붙일 짤')}">` : '';
     $('compose-submit').disabled = !draft;
-    document.querySelectorAll('#compose-strip button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pick === next?.memeId)));
+    document.querySelectorAll('#compose-strip button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pick ? b.dataset.pick === next?.memeId : b.dataset.made === next?.madeId)));
   }
 
+  // Two lists to pick from: what visitors made here (만든 것들) and the archive originals (원본).
+  let list = 'made';
   function renderStrip() {
-    $('compose-strip').innerHTML = MEMES.map(m => `<button type="button" data-pick="${esc(m.id)}" aria-pressed="false" title="" draggable="true"><img src="${esc(m.path)}" alt="${esc(m.description || '짤')}" loading="lazy"></button>`).join('');
+    document.querySelectorAll('#compose-tabs [data-list]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.list === list)));
+    if (list === 'made') {
+      const made = readMade();
+      $('compose-strip').innerHTML = made.length
+        ? made.map(m => `<button type="button" data-made="${esc(m.id)}" aria-pressed="${draft?.madeId === m.id}" draggable="true"><img src="${esc(m.image)}" alt="관람객이 만든 짤" loading="lazy"></button>`).join('')
+        : '<p class="note compose-empty">아직 만든 짤이 없어요. Maker에서 만들어 보세요.</p>';
+    } else {
+      $('compose-strip').innerHTML = MEMES.map(m => `<button type="button" data-pick="${esc(m.id)}" aria-pressed="${draft?.memeId === m.id}" title="" draggable="true"><img src="${esc(m.path)}" alt="${esc(m.description || '짤')}" loading="lazy"></button>`).join('');
+    }
   }
+  const madeById = id => readMade().find(m => m.id === id);
 
   function resultDataUrl() {
     const canvas = getResultCanvas(); if (!canvas) return null;
@@ -145,7 +173,8 @@ export function initCommunity({ toast, showScreen, getResultCanvas }) {
 
   async function submit(e) {
     e.preventDefault(); if (!draft) return;
-    await post({ ...draft, text: '', ...dropPoint() });
+    const { madeId, ...body } = draft;
+    await post({ ...body, text: '', ...dropPoint() });
   }
 
   // Attach a meme anywhere: drag it from the strip (or the preview) and drop it on the board.
@@ -166,10 +195,10 @@ export function initCommunity({ toast, showScreen, getResultCanvas }) {
     }
   }
 
-  let ready = false;
   function open() {
-    if (!ready) { ready = true; renderStrip(); }
-    $('compose-use-result').hidden = !getResultCanvas();
+    if (readMade().length === 0 && list === 'made' && !open.seen) list = 'original';
+    open.seen = true;
+    renderStrip();
     render();
     // See other visitors' posts and moves while the board is open.
     clearInterval(pollTimer);
@@ -177,7 +206,13 @@ export function initCommunity({ toast, showScreen, getResultCanvas }) {
   }
 
   $('board-form').addEventListener('submit', submit);
-  $('compose-strip').addEventListener('dragstart', e => { const b = e.target.closest('[data-pick]'); if (!b) return; e.dataTransfer.setData('text/x-jjal', JSON.stringify({ memeId: b.dataset.pick })); e.dataTransfer.effectAllowed = 'copy'; });
+  $('compose-strip').addEventListener('dragstart', e => {
+    const b = e.target.closest('[data-pick],[data-made]'); if (!b) return;
+    const data = b.dataset.pick ? { memeId: b.dataset.pick } : { image: madeById(b.dataset.made)?.image };
+    if (!data.memeId && !data.image) { e.preventDefault(); return; }
+    e.dataTransfer.setData('text/x-jjal', JSON.stringify(data)); e.dataTransfer.effectAllowed = 'copy';
+  });
+  $('compose-tabs').addEventListener('click', e => { const b = e.target.closest('[data-list]'); if (b && b.dataset.list !== list) { list = b.dataset.list; renderStrip(); } });
   $('compose-preview').addEventListener('dragstart', e => { if (!draft) { e.preventDefault(); return; } e.dataTransfer.setData('text/x-jjal', JSON.stringify(draft)); e.dataTransfer.effectAllowed = 'copy'; });
   const boardArea = $('board-canvas');
   boardArea.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('text/x-jjal')) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; boardArea.classList.add('is-drop'); } });
@@ -186,15 +221,19 @@ export function initCommunity({ toast, showScreen, getResultCanvas }) {
     boardArea.classList.remove('is-drop');
     let data; try { data = JSON.parse(e.dataTransfer.getData('text/x-jjal')); } catch { return; }
     if (!data?.memeId && !data?.image) return;
+    delete data.madeId;
     e.preventDefault();
     const r = $('board-list').getBoundingClientRect();
     post({ ...data, text: '', ...clamp(e.clientX - r.left - CARD_W / 2, e.clientY - r.top - 80) });
   });
-  $('compose-strip').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) setDraft({ memeId: b.dataset.pick }, b.title); });
-  $('compose-use-result').addEventListener('click', () => { const image = resultDataUrl(); if (image) setDraft({ image }, '방금 만든 짤'); });
+  $('compose-strip').addEventListener('click', e => {
+    const b = e.target.closest('[data-pick],[data-made]'); if (!b) return;
+    if (b.dataset.pick) { setDraft({ memeId: b.dataset.pick }, b.title); return; }
+    const m = madeById(b.dataset.made); if (m) setDraft({ image: m.image, madeId: m.id }, '관람객이 만든 짤');
+  });
   $('post-result')?.addEventListener('click', () => {
     const image = resultDataUrl(); if (!image) return;
-    showScreen('community'); setDraft({ image }, '방금 만든 짤');
+    list = 'made'; showScreen('community'); setDraft({ image }, '방금 만든 짤');
   });
   return { open };
 }

@@ -35,7 +35,12 @@ const DICT = {
   '나만의 상황언어': 'My situational language', '내가 가져가기': 'Keep it', '교환일기': 'Exchange diary', '커뮤니티': 'Community',
   '출력하기': 'Print', '저장하기': 'Save', '처음으로': 'Start over',
   // community
-  '붙이기': 'Post', '방금 만든 짤 붙이기': 'Post the one I just made', '붙이는 중…': 'Posting…', '붙이지 못했어요.': 'Could not post.',
+  '붙이기': 'Post', '방금 만든 짤 붙이기': 'Post the one I just made',
+  '만든 것들': 'Made here', '원본': 'Originals', '붙일 짤 목록': 'Memes to post', '관람객이 만든 짤': 'Made by a visitor',
+  '아직 만든 짤이 없어요. Maker에서 만들어 보세요.': 'Nothing made yet. Try Maker.',
+  'QR 만드는 중…': 'Making QR…', '휴대폰 카메라로 QR을 찍어 저장하세요': 'Scan the QR with your phone camera to save',
+  '아이맥과 같은 와이파이에 연결되어 있어야 해요.': 'Your phone needs to be on the same Wi‑Fi as this iMac.',
+  'QR을 만들 수 없어 이 컴퓨터에 저장했어요.': 'Could not make a QR, so it was saved on this computer.', '붙이는 중…': 'Posting…', '붙이지 못했어요.': 'Could not post.',
   // about
   '이 프로젝트는 이미지로 말하는 사람들의 언어, ‘짤’을 고르고 조합하며 다시 말해 보는 프로젝트입니다.': 'This project picks, combines and re‑speaks ‘jjal’ — the images people talk in.',
   '이미지로 소통하는 사람들에게서 시작되었습니다. 소통을 위해 고른 이미지는 또 다른 대화의 재료가 됩니다. Finder에서는 지금의 상황에 어울리는 표현을 고르고, Maker에서는 기존 이미지를 조합해 나의 상황에 맞는 표현을 찾아갑니다. 같은 이미지도 누가, 언제, 누구에게 보내느냐에 따라 다른 말이 됩니다. 지금 내가 보내는 이미지는 어떤 상황과 어떤 상대, 그리고 어떤 나를 담고 있나요?':

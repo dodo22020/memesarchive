@@ -36,7 +36,7 @@
   </div>
 
   <div class="side-screen" data-screen="maker" hidden>
-    <div class="mode-switch" id="mode-options" role="group" aria-label="만들기 방식"><button data-mode="sticker" aria-pressed="true">스티커 합성</button><button data-mode="ready" aria-pressed="false">작가의 조합</button><button data-mode="ai" aria-pressed="false" id="mode-ai-button" hidden>AI 합성</button></div>
+    <div class="mode-switch" id="mode-options" role="group" aria-label="만들기 방식"><button data-mode="sticker" aria-pressed="true">스티커 합성</button><button data-mode="ai" aria-pressed="false" id="mode-ai-button" hidden>AI 합성</button></div>
     <div class="mode-ribbon" id="mode-ribbon" hidden><strong id="mode-ribbon-title"></strong><span id="mode-ribbon-text"></span></div>
     <div class="maker-inputs">
     <section class="work-panel"><div class="panel-title"><h2>재료</h2><span id="source-count">0 / 4</span></div>
@@ -56,10 +56,6 @@
         <label class="field-label" for="layer-rotate">회전 <span id="layer-rotate-value"></span></label><input type="range" id="layer-rotate" min="-180" max="180" step="1">
         <div class="layer-actions" id="layer-actions"><button data-layer-action="flip">좌우 반전</button><button data-layer-action="forward">앞으로</button><button data-layer-action="backward">뒤로</button><button data-layer-action="duplicate">복제</button><button data-layer-action="outline" id="layer-outline">테두리</button><button data-layer-action="delete">떼기</button></div>
       </div>
-    </section>
-    <section class="work-panel ready-panel" data-show="ready" hidden><div class="panel-title"><h2>작가의 조합</h2><span id="ready-count"></span></div>
-      <div id="ready-shelf" class="ready-shelf"></div>
-      <p class="note ready-note">작가가 전시 전에 AI 도구로 만든 조합</p>
     </section>
     <section class="work-panel" data-show="ai" id="ai-recipe-panel" hidden><div class="panel-title"><h2>AI 합성</h2></div>
       <div id="ai-options" class="ai-options"></div><p id="ai-count-note" class="note ai-count-note" role="status"></p><div id="ai-recipe" class="ai-recipe"></div>
@@ -88,7 +84,7 @@
       <div class="compose-pick">
         <div class="compose-preview" id="compose-preview"></div>
         <div class="compose-choices">
-          <button type="button" id="compose-use-result" hidden>방금 만든 짤 붙이기</button>
+          <div class="drawer-tabs compose-tabs" id="compose-tabs" role="group" aria-label="붙일 짤 목록"><button type="button" data-list="made" aria-pressed="true">만든 것들</button><button type="button" data-list="original" aria-pressed="false">원본</button></div>
           
           <div class="compose-strip" id="compose-strip"></div>
         </div>

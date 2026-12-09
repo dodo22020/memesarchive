@@ -1,5 +1,5 @@
 // "보내기" — 완성한 나만의 상황언어를 보낼 곳 하나를 고른다 (전시용).
-// 내가 가져가기 / 커뮤니티(게시판에 붙음). 고른 뒤에는 출력·저장·처음으로.
+// 내가 가져가기 / 커뮤니티(게시판에 붙음). 고른 뒤에는 저장하기(QR로 휴대폰에 받기)만.
 
 export const DESTS = Object.freeze([
   { id: 'keep', label: '내가 가져가기' },
@@ -47,12 +47,25 @@ export function renderSlip(rec, image) {
 }
 
 // ---------- DOM ----------
-export function initSend({ $, toast, getReceipt, downloadCanvas, onSent, onHome, onCommunity }) {
+// Save → the image is handed to the exhibition server (iMac), which keeps it for a
+// while and answers with a QR code. A phone on the same Wi‑Fi scans it to download.
+// Without that server (e.g. static hosting) Save falls back to a normal download.
+async function shareImage(canvas) {
+  const s = Math.min(1, 1600 / Math.max(canvas.width, canvas.height));
+  const c = document.createElement('canvas'); c.width = Math.round(canvas.width * s); c.height = Math.round(canvas.height * s);
+  c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+  const res = await fetch('./api/share', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: c.toDataURL('image/png') }) });
+  if (!res.ok) { const e = new Error('share_failed'); e.status = res.status; throw e; }
+  return res.json(); // { url, qr }
+}
+
+export function initSend({ $, toast, getReceipt, downloadCanvas, onSent, onCommunity }) {
   const root = $('send-panel'); if (!root) return { reset() {} };
-  let sent = null, slip = null, busy = false;
+  let sent = null, busy = false, shared = null;
   root.innerHTML = `
     <div class="send-dests" role="group" aria-label="보낼 곳">${DESTS.map(d => `<button type="button" data-dest="${d.id}" aria-pressed="false">${d.label}</button>`).join('')}</div>
-    <div class="send-actions" id="send-actions" hidden><button type="button" id="send-print">출력하기</button><button type="button" id="send-save">저장하기</button><button type="button" id="send-home">처음으로</button></div>`;
+    <div class="send-actions" id="send-actions" hidden><button type="button" id="send-save">저장하기</button></div>
+    <div class="send-qr" id="send-qr" hidden><div class="send-qr-code" id="send-qr-code"></div><div class="send-qr-text"><b>휴대폰 카메라로 QR을 찍어 저장하세요</b><p class="send-qr-hint">아이맥과 같은 와이파이에 연결되어 있어야 해요.</p><p class="send-qr-hint send-qr-url" id="send-qr-url"></p></div></div>`;
   const q = id => root.querySelector('#' + id);
   async function postToBoard(r) {
     const small = document.createElement('canvas'); const s = Math.min(1, 900 / Math.max(r.imageCanvas.width, r.imageCanvas.height));
@@ -73,22 +86,28 @@ export function initSend({ $, toast, getReceipt, downloadCanvas, onSent, onHome,
     root.querySelectorAll('[data-dest]').forEach(x => { x.setAttribute('aria-pressed', String(x === b)); x.disabled = x !== b; });
     let posted = false;
     if (rec.dest === 'community') { posted = await postToBoard(r); if (!posted) toast('커뮤니티에 붙이지 못했어요.'); }
-    sent = rec; slip = renderSlip(rec, r.imageCanvas); busy = false;
+    sent = rec; busy = false;
     root.classList.add('is-sent'); q('send-actions').hidden = false; onSent?.(rec);
     // Saved to Community: go straight to the board so the visitor sees it pinned there.
     if (posted) onCommunity?.(rec);
   });
-  q('send-print').addEventListener('click', () => {
-    if (!slip) return; let host = document.getElementById('print-slip');
-    if (!host) { host = document.createElement('div'); host.id = 'print-slip'; document.body.appendChild(host); }
-    host.innerHTML = ''; const img = new Image(); img.alt = ''; img.src = slip.toDataURL('image/png'); host.appendChild(img);
-    img.onload = () => window.print();
+  q('send-save').addEventListener('click', async () => {
+    const r = getReceipt(); if (!r || busy) return;
+    if (shared) { q('send-qr').hidden = false; return; }
+    busy = true; const btn = q('send-save'); btn.disabled = true; const label = btn.textContent; btn.textContent = 'QR 만드는 중…';
+    try {
+      shared = await shareImage(r.imageCanvas);
+      q('send-qr-code').innerHTML = shared.qr; q('send-qr-url').textContent = shared.url; q('send-qr').hidden = false;
+      btn.hidden = true;
+    } catch {
+      // No exhibition server: save on this computer instead.
+      downloadCanvas(r.imageCanvas, '나만의-상황언어.png'); toast('QR을 만들 수 없어 이 컴퓨터에 저장했어요.');
+    } finally { busy = false; btn.disabled = false; btn.textContent = label; }
   });
-  q('send-save').addEventListener('click', () => { const r = getReceipt(); if (r) downloadCanvas(r.imageCanvas, '나만의-상황언어.png'); });
-  q('send-home').addEventListener('click', () => onHome?.());
   return {
     reset() {
-      sent = null; slip = null; busy = false; root.classList.remove('is-sent'); q('send-actions').hidden = true;
+      sent = null; busy = false; shared = null; root.classList.remove('is-sent'); q('send-actions').hidden = true;
+      q('send-qr').hidden = true; q('send-qr-code').innerHTML = ''; q('send-qr-url').textContent = ''; q('send-save').hidden = false;
       root.querySelectorAll('[data-dest]').forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); });
     },
     isSent: () => !!sent,
