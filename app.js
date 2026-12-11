@@ -8,7 +8,8 @@ import { initCommunity, rememberMade } from './community.js';
 import { initSend } from './send.js';
 import { initPopups } from './popups.js';
 import { initScreensaver } from './screensaver.js';
-import { startEnglish } from './lang.js';
+import { initGuide } from './guide.js';
+import { setLanguage, savedLanguage, initLanguageSwitch } from './lang.js';
 import { attachStickerEditor } from './sticker-editor.js';
 import { DEFAULT_OPTIONS, aiRecipe, inputSignature, checkHealth, prepareSourceImage, buildMakeForm, requestMake, base64ToBlob, generationLabel } from './ai-client.js';
 // The meme list comes from the files actually in dist/assets (falls back to the drafted 27).
@@ -105,7 +106,7 @@ function receiptRow(label,value){return `<div class="receipt-row"><span>${escape
 function renderReceiptText(r){if(r.scene)return renderStickerReceiptText(r);if(r.generation?.ready)return renderReadyReceiptText(r);if(r.generation)return renderAiReceiptText(r);const mode=r.items.length===1?'한 장 배치':{grid:'격자로 모으기',split:'위아래 이어붙이기',inset:'작게 겹치기'}[r.layout];const color=(TONE_NAMES[r.tone]||'흰색');$('receipt-content').innerHTML=receiptRow('NO.',r.receiptId)+`<div class="receipt-context"><small>전하고 싶었던 말</small><p>${escape(r.situation||'자유롭게 고른 재료로 나의 상태 표현하기')}</p></div>`+receiptRow('사용 원본',r.items.map(i=>i.id).join(' + '))+receiptRow('기준 이미지',r.items[0].id)+receiptRow('실제 적용',`${mode} / ${color} / ${r.imageCanvas.width}×${r.imageCanvas.height}`)+(r.caption?receiptRow('더한 한마디',r.caption):'')+(r.intent?receiptRow('조합 의도',r.intent):'')+(r.keep?receiptRow('유지 메모',r.keep):'')+(r.change?receiptRow('변경 메모',r.change):'')+`<p class="receipt-memo-note">조합 의도와 메모는 기록용이며 이미지에 자동 적용되지 않습니다.</p>`;}
 function finish(){if(state.mode==='ai')return finishAi();if(state.mode==='sticker')return finishSticker();if(state.mode==='ready')return finishReady();if(intakeBusy){toast('이미지를 모두 읽은 뒤 완성해 주세요.');return;}if(!previewReady||!state.items.length)return;const current=$('maker-canvas'),canvas=document.createElement('canvas');canvas.width=current.width;canvas.height=current.height;canvas.getContext('2d').drawImage(current,0,0);const items=selectedItems();const r={receiptId:`JJ-${String(Date.now()).slice(-8)}`,imageCanvas:canvas,items,primary:items[0],secondary:items[1]||null,situation:state.situation,layout:state.layout,aspect:state.aspect,tone:state.tone,caption:state.caption,intent:state.intent,keep:state.keep,change:state.change};try{$('result-image').src=canvas.toDataURL('image/png');}catch{toast('결과를 만들지 못했습니다. 다시 시도해 주세요.');return;}state.receipt=r;releaseUnusedLocal();renderReceiptText(r);$('original-comparison').innerHTML='<span>사용한 원본</span>'+items.map(m=>`<figure>${sourceImage(m)}<figcaption>${m.id} · ${escape(m.title)}</figcaption></figure>`).join('');showResultChrome(r);showScreen('result');}
 async function saveResult(receipt=false){const result=state.receipt;if(!result)return;if(receipt==='raw')return saveRaw(result);const button=$(receipt?'download-receipt':'download-image');button.disabled=true;try{const canvas=receipt?await renderReceipt(document.createElement('canvas'),result):result.imageCanvas;await downloadCanvas(canvas,`${result.receiptId}-${receipt?'receipt':'jjal'}.png`);toast('저장을 시작했어요.');}catch(error){toast(error.message||'다운로드하지 못했습니다.');}finally{button.disabled=false;}}
-function reset(to='finder'){clearTimeout(captionTimer);previewRevision++;intakeRevision++;intakeBusy=false;resetAi();releaseImageCache([...localItems.values()]);localItems.forEach(releaseLocalImage);localItems.clear();sticker.layers=[];sticker.selected=null;Object.assign(state,{readyId:null,mode:'sticker',roles:{},aiOpts:{...DEFAULT_OPTIONS},query:'',category:'all',visibleCount:48,situation:'',items:[],baseId:null,layout:'grid',aspect:'square',tone:'paper',caption:'',intent:'',keep:'',change:'',receipt:null});previewReady=false;$('situation').value='';renderShelf();syncControls();showScreen(to);if(to==='finder')toast('새로운 표현을 골라보세요.');}
+function reset(to='finder'){clearTimeout(captionTimer);previewRevision++;intakeRevision++;intakeBusy=false;resetAi();releaseImageCache([...localItems.values()]);localItems.forEach(releaseLocalImage);localItems.clear();sticker.layers=[];sticker.selected=null;sticker.drawerChosen=false;Object.assign(state,{readyId:null,mode:'sticker',roles:{},aiOpts:{...DEFAULT_OPTIONS},query:'',category:'all',visibleCount:48,situation:'',items:[],baseId:null,layout:'grid',aspect:'square',tone:'paper',caption:'',intent:'',keep:'',change:'',receipt:null});previewReady=false;$('situation').value='';renderShelf();syncControls();showScreen(to);if(to==='finder')toast('새로운 표현을 골라보세요.');}
 // ---------- AI composition (2 sources → one generated scene) ----------
 const MODE_COPY={
   sticker:{ribbonTitle:'스티커 합성 모드',ribbon:'짤에서 오린 스티커를 다른 짤(배경) 위에 직접 붙여 새 장면을 만들어요. 기준 이미지가 배경이 되고, 스티커는 끌어서 옮기고 돌릴 수 있어요. AI를 쓰지 않아 기다림도 비용도 없어요.',privacy:'이미지는 이 브라우저 안에서만 처리됩니다.',mixTitle:'마무리',intentLabel:'전하고 싶은 말',intentSub:'',intentHint:'',intentPh:'예: 커피를 들이부어도 정신이 안 돌아온다.',notesSummary:'메모',keepLabel:'유지하고 싶은 요소',changeLabel:'나중에 더 바꾸고 싶은 요소',notesHint:'',captionSub:'',finish:'완성',flow:''},
@@ -317,7 +318,7 @@ $('access-code').addEventListener('input',e=>{state.accessCode=e.target.value;re
 $('ai-generate').addEventListener('click',generateAi);$('ai-retry').addEventListener('click',generateAi);$('ai-cancel').addEventListener('click',()=>ai.controller?.abort());
 // ---------- Sticker Maker + ready-made shelf (no AI calls, no cost) ----------
 const library={stickers:bootLibrary?.stickers||[],readyMade:bootLibrary?.readyMade||[],source:bootLibrary?.source||'none',loaded:Boolean(bootLibrary)};
-const sticker={layers:[],selected:null,drawer:'picked',seq:0};
+const sticker={layers:[],selected:null,drawer:'all',drawerChosen:false,seq:0};
 let stickerFrame=0,libraryPromise=null;
 const MAX_LAYERS=12;
 function refreshLibrary(){
@@ -333,6 +334,8 @@ function renderDrawer(){
   if(!$('sticker-drawer'))return;
   const picked=new Set(state.items.map(i=>i.id));
   const lists={picked:library.stickers.filter(s=>picked.has(s.source)),all:library.stickers,mine:uploadStickers()};
+  // Until the visitor picks a tab: show the pieces of the picked memes if there are any, otherwise all pieces (never an empty drawer).
+  if(!sticker.drawerChosen)sticker.drawer=lists.picked.length?'picked':'all';
   document.querySelectorAll('[data-drawer]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.drawer===sticker.drawer);b.querySelector('i')?.remove();b.insertAdjacentHTML('beforeend',`<i>${lists[b.dataset.drawer].length}</i>`);});
   const list=lists[sticker.drawer];
   $('sticker-count').textContent=library.loaded?`조각 ${library.stickers.length}개`:'불러오는 중';
@@ -456,7 +459,7 @@ function renderReadyReceiptText(r){
   const g=r.generation,color=(TONE_NAMES[r.tone]||'흰색');
   $('receipt-content').innerHTML=receiptRow('NO.',r.receiptId)+`<div class="receipt-context"><small>고른 기성품</small><p>${escape(g.title)}</p></div>`+(r.intent?receiptRow('전하고 싶은 말',r.intent):'')+receiptRow('사용 원본',g.sourceIds)+receiptRow('만든 방식','작가가 전시 전에 AI 도구로 제작·선별')+receiptRow('브라우저 마무리',`${color} 프레임${r.caption?' / 문구 추가':''} / ${r.imageCanvas.width}×${r.imageCanvas.height}`)+(r.caption?receiptRow('더한 한마디',r.caption):'')+`<p class="receipt-memo-note">관람 중에는 AI를 호출하지 않았습니다. 해석과 분류는 작가의 임시 설정입니다.</p>`;
 }
-$('drawer-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-drawer]');if(b){sticker.drawer=b.dataset.drawer;renderDrawer();}});
+$('drawer-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-drawer]');if(b){sticker.drawer=b.dataset.drawer;sticker.drawerChosen=true;renderDrawer();}});
 $('sticker-drawer').addEventListener('click',e=>{const b=e.target.closest('[data-add-sticker]');if(b)usePiece(b.dataset.addSticker);});
 $('layer-list').addEventListener('click',e=>{const b=e.target.closest('[data-select-layer]');if(b){sticker.selected=b.dataset.selectLayer;renderLayerPanel();scheduleSticker();}});
 $('layer-actions').addEventListener('click',e=>{const b=e.target.closest('[data-layer-action]');if(b)layerAction(b.dataset.layerAction);});
@@ -476,7 +479,8 @@ refreshLibrary();
 const community=initCommunity({toast,showScreen,getResultCanvas:()=>state.receipt?.imageCanvas||null});
 const sender=initSend({$,toast,getReceipt:()=>state.receipt,downloadCanvas,onCommunity:()=>{showScreen('community');toast('게시판에 붙였어요. 끌어서 원하는 자리로 옮겨보세요.');},onSent:()=>{$('edit-result').disabled=true;$('edit-result').title='보낸 짤은 다시 편집할 수 없어요';}});
 const popups=initPopups({getScreen:()=>state.screen});
-{const toHome=()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());popups?.clear();if(state.screen!=='home')showScreen('home');};initScreensaver({onStart:toHome,onWake:toHome});}
+const guide=initGuide();
+{const toHome=()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());popups?.clear();if(state.screen!=='home')showScreen('home');};initScreensaver({onStart:()=>{guide.hide();toHome();},onWake:()=>{toHome();guide.show();}});if(new URLSearchParams(location.search).has('guide'))guide.show();}
 const exampleLabels={'after-exam':'#시험끝 #멍함','no-battery':'#방전 #답장은내일',friday:'#금요일 #텐션',knowing:'#눈빛교환',secret:'#우리끼리비밀',overload:'#머리과부하'};
 function renderTagList(){$('examples').innerHTML=popularTags(40).map(({tag,count})=>`<button class="example-chip tag-chip" data-tag="${escape(tag)}">#${escape(tag)}<span>${count}</span></button>`).join('')
   +'<p class="side-sub">상황 예시</p>'+EXAMPLES.map(e=>`<button class="example-chip" data-example="${e.id}" title="${escape(e.text)}">${escape(exampleLabels[e.id])}</button>`).join('');}
@@ -511,5 +515,5 @@ window.addEventListener('pagehide',e=>{if(!e.persisted){releaseImageCache([...lo
 window.addEventListener('beforeunload',e=>{if(ai.status==='loading'){e.preventDefault();e.returnValue='';}});
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',()=>{if(dialog.contains($('toast')))document.body.appendChild($('toast'));});
 {const ck=$('fly-clock');const tick=()=>{if(ck)ck.textContent=new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'});};tick();setInterval(tick,30000);}
-/* 디자인은 3안(짤 벽)으로 고정 */setSkin('wall');if(document.documentElement.dataset.skin==='wall')startEnglish();renderShelf();syncControls();showScreen('home');
+/* 디자인은 3안(짤 벽)으로 고정 */setSkin('wall');if(document.documentElement.dataset.skin==='wall'){initLanguageSwitch();setLanguage(savedLanguage());}renderShelf();syncControls();showScreen('home');
 $('boot-warning')?.remove(); // Scripts are running; the file:// warning is not needed.

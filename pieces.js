@@ -63,6 +63,7 @@ export function keyWhite(data, width, height) {
 }
 
 const cache = new Map();
+const MAX_SIDE = 1200; // px, longest side used for keying a piece
 
 function loadImg(src) {
   return new Promise((resolve, reject) => {
@@ -78,23 +79,33 @@ export function preparePiece(piece) {
   if (cache.has(piece.id)) return cache.get(piece.id);
   const job = (async () => {
     const img = await loadImg(piece.path);
-    const w = img.naturalWidth, h = img.naturalHeight;
-    const canvas = document.createElement('canvas');
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0);
-    const pixels = ctx.getImageData(0, 0, w, h);
-    const { kind } = classifyBorder(pixels.data, w, h);
-    if (kind === 'scene') return { kind: 'scene', path: piece.path };
-    if (kind === 'cutout-alpha') return { kind: 'cutout', path: piece.path };
-    const box = keyWhite(pixels.data, w, h);
-    if (!box) return { kind: 'scene', path: piece.path };
-    ctx.putImageData(pixels, 0, 0);
-    const out = document.createElement('canvas');
-    out.width = box.w; out.height = box.h;
-    out.getContext('2d').drawImage(canvas, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
-    const blob = await new Promise(resolve => out.toBlob(resolve, 'image/png'));
-    return { kind: 'cutout', path: blob ? URL.createObjectURL(blob) : piece.path, keyed: true };
+    // Big pieces are scaled down first: Safari limits the total canvas memory and
+    // returns no context (or throws) once that is used up.
+    const s = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    const w = Math.max(1, Math.round(img.naturalWidth * s)), h = Math.max(1, Math.round(img.naturalHeight * s));
+    const canvas = document.createElement('canvas'), out = document.createElement('canvas');
+    const release = () => { canvas.width = canvas.height = 0; out.width = out.height = 0; };
+    try {
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return { kind: 'cutout', path: piece.path };
+      ctx.drawImage(img, 0, 0, w, h);
+      let pixels;
+      // A canvas the browser will not let us read (e.g. a page opened as a file) still works as a plain sticker.
+      try { pixels = ctx.getImageData(0, 0, w, h); } catch { return { kind: 'cutout', path: piece.path }; }
+      const { kind } = classifyBorder(pixels.data, w, h);
+      if (kind === 'scene') return { kind: 'scene', path: piece.path };
+      if (kind === 'cutout-alpha') return { kind: 'cutout', path: piece.path };
+      const box = keyWhite(pixels.data, w, h);
+      if (!box) return { kind: 'scene', path: piece.path };
+      ctx.putImageData(pixels, 0, 0);
+      out.width = box.w; out.height = box.h;
+      const octx = out.getContext('2d');
+      if (!octx) return { kind: 'cutout', path: piece.path };
+      octx.drawImage(canvas, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+      const blob = await new Promise(resolve => { try { out.toBlob(resolve, 'image/png'); } catch { resolve(null); } });
+      return { kind: 'cutout', path: blob ? URL.createObjectURL(blob) : piece.path, keyed: Boolean(blob) };
+    } finally { release(); }
   })().catch(error => { cache.delete(piece.id); throw error; });
   cache.set(piece.id, job);
   return job;

@@ -1012,3 +1012,82 @@ html[data-screen=home] .tabs .nav-link{display:none!important}
 .layer-chip{position:relative}
 .layer-chip[aria-pressed=true]::after{content:attr(data-num);position:absolute;inset:0;display:grid;place-items:center;background:rgba(30,20,35,.62);color:#fff;font-weight:900;font-size:18px;border-radius:inherit;pointer-events:none}
 .layer-actions button{white-space:nowrap}
+
+/* 저장하기 → QR (2026-12 수정) */
+.send-actions{margin-top:10px}
+.send-qr{display:flex;align-items:center;gap:14px;margin-top:12px;padding:10px;border:2px dotted var(--pink,#ff4fb8);border-radius:10px;background:#fff}
+.send-qr[hidden]{display:none}
+.send-qr-code{flex:0 0 180px;width:180px;height:180px;background:#fff}
+.send-qr-code svg{display:block;width:100%;height:100%}
+.send-qr-text b{display:block;margin-bottom:4px}
+.send-qr-url{word-break:break-all;font-size:12px}
+/* 커뮤니티: 만든 것들 / 원본 */
+.compose-tabs{margin:0}
+.compose-empty{grid-column:1/-1;margin:6px 0;white-space:normal}
+.compose-strip:has(.compose-empty){display:block}
+.send-qr-hint{margin:4px 0 0;font-size:13px;line-height:1.4;color:#555}
+
+/* ===== 한글 버전 (EN / 한글 전환, 2026-12) ===== */
+@font-face{font-family:'Noto Sans KR';src:url('./fonts/NotoSansKR-Regular-sub.woff') format('woff');font-weight:100 500;font-display:swap}
+@font-face{font-family:'Noto Sans KR';src:url('./fonts/NotoSansKR-Bold-sub.woff') format('woff');font-weight:600 900;font-display:swap}
+html[data-lang=ko]{--w-sans:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;--w-mono:'Noto Sans KR','Apple SD Gothic Neo',sans-serif}
+.lang-switch{position:fixed;right:16px;bottom:14px;z-index:60;display:flex;align-items:center;gap:6px;padding:4px 10px;background:var(--w-paper,#fff);border:1px solid var(--w-ink,#111);font:400 12px/1 var(--w-sans,sans-serif)}
+.lang-switch button,.lang-switch button:hover{all:unset;cursor:pointer;padding:2px 2px;font:inherit;color:var(--w-mute,#999)}
+.lang-switch button[aria-pressed=true]{color:var(--w-pt,#e4007f);font-weight:700}
+.lang-switch button:focus-visible{outline:2px solid var(--w-pt,#e4007f);outline-offset:2px}
+.lang-switch span{color:var(--w-mute,#999)}
+html[data-skin=wall][data-lang=ko] .home-pill.is-find::before{content:'( 찾기 )'}
+html[data-skin=wall][data-lang=ko] .home-pill.is-make::before{content:'( 만들기 )'}
+html[data-skin=wall][data-lang=ko] .home-pill.is-board::before{content:'( 커뮤니티 )'}
+html[data-skin=wall][data-lang=ko] #tray-to-maker::before{content:'( 만들기 → )'}
+html[data-skin=wall][data-lang=ko] body::after{content:'MEMEsARCHIVE  ·  2026  ·  디지털 상황언어'}
+html[data-skin=wall][data-lang=ko][data-screen=home] body::before{content:'목차 — 찾기, 만들기, 커뮤니티.'}
+html[data-skin=wall][data-lang=ko][data-screen=finder] body::before{content:'찾기 — 진열된 순서대로 본 짤'}
+html[data-skin=wall][data-lang=ko][data-screen=maker] body::before{content:'만들기 — 오리고 붙인 조각'}
+html[data-skin=wall][data-lang=ko][data-screen=result] body::before{content:'플레이트 — 나만의 상황언어'}
+html[data-skin=wall][data-lang=ko][data-screen=community] body::before{content:'커뮤니티 — 관람객이 붙인 짤'}
+html[data-skin=wall][data-lang=ko] .meme-tile .tile-cap::before{content:'(그림 ' counter(fig,decimal-leading-zero) ')'}
+html[data-skin=wall][data-lang=ko] .board-post .post-image::before{content:'(번호 ' counter(pin,decimal-leading-zero) ')'}
+html[data-skin=wall][data-lang=ko] .result-title::after{content:'플레이트 1 — 만들기에서 만듦'}
+html[data-skin=wall][data-lang=ko] .brand-word::after{content:'  —  상황언어 색인'}
+
+/* ===== 이용 안내 (스크린세이버 뒤에 나타남, 2026-12) ===== */
+.guide-layer{position:fixed;inset:0;z-index:58;overflow:auto;background:var(--w-paper,#f6f6f5);color:var(--w-ink,#111);cursor:pointer;font-family:var(--w-sans,sans-serif)}
+.guide-layer[hidden]{display:none}
+html:not([data-lang=ko]) .guide-layer [data-guide-lang=ko],html[data-lang=ko] .guide-layer [data-guide-lang=en]{display:none}
+.guide-inner{max-width:1480px;margin:0 auto;padding:clamp(24px,3.2vw,56px) clamp(24px,4vw,72px) 90px}
+.guide-top{display:flex;align-items:center;gap:16px;margin:0 0 clamp(20px,3vw,44px);color:var(--w-pt,#e4007f);font-size:13px}
+.guide-top span{flex:1;height:1px;background:var(--w-pt,#e4007f)}
+.guide-lang{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,80px)}
+.guide-head{margin:0;color:var(--w-pt,#e4007f);font-size:clamp(30px,3vw,48px);line-height:1.05;letter-spacing:-.01em}
+.guide-title{margin:10px 0 14px;font-size:clamp(18px,1.6vw,24px);font-weight:700;line-height:1.35}
+.guide-lead{margin:0 0 20px;font-size:clamp(15px,1.15vw,18px);line-height:1.7}
+.guide-books{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.guide-books li{border-top:1px solid var(--w-ink,#111);padding-top:8px;font-size:clamp(12px,.95vw,14px);line-height:1.45;font-weight:600}
+.guide-books span{display:block;color:var(--w-pt,#e4007f);font-weight:500;margin-bottom:4px}
+.guide-sub{margin:0 0 10px;color:#777;font-size:13px}
+.guide-steps{list-style:none;margin:0 0 24px;padding:0}
+.guide-steps li{display:grid;grid-template-columns:38px 1fr;gap:6px;padding:7px 0}
+.guide-steps span{color:var(--w-pt,#e4007f);font-size:16px}
+.guide-steps p{margin:0;font-size:clamp(15px,1.15vw,18px);line-height:1.6}
+.guide-common{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border-top:1px solid var(--w-ink,#111);padding-top:14px}
+.guide-common-imgs{display:flex;gap:8px}
+.guide-common figure{margin:0;width:clamp(56px,5vw,80px)}
+.guide-common img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--w-ink,#111)}
+.guide-common figcaption{font-size:10px;color:#777;margin-top:3px}
+.guide-common b{font-size:15px}
+.guide-common p{margin:6px 0 0;font-size:clamp(14px,1.05vw,16px);line-height:1.6}
+.guide-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 18px}
+.guide-chain span{background:var(--w-pt,#e4007f);color:#fff;padding:4px 10px;font-size:clamp(13px,1vw,15px)}
+.guide-chain span.is-ink{background:var(--w-ink,#111)}
+.guide-chain i{font-style:normal;color:var(--w-pt,#e4007f)}
+.guide-rows{margin:0}
+.guide-rows div{display:grid;grid-template-columns:minmax(150px,30%) 1fr;gap:16px;border-top:1px solid var(--w-ink,#111);padding:14px 0 16px}
+.guide-rows div:last-child{border-bottom:1px solid var(--w-ink,#111)}
+.guide-rows dt{color:var(--w-pt,#e4007f);font-size:clamp(15px,1.15vw,18px);line-height:1.4}
+.guide-rows dd{margin:0;font-size:clamp(15px,1.15vw,18px);line-height:1.65}
+.guide-start{grid-column:1/-1;margin:28px 0 0;text-align:center;color:var(--w-pt,#e4007f);font-size:clamp(26px,2.6vw,44px);letter-spacing:-.01em}
+html.guide-on .popup-layer{display:none}
+@media (max-width:900px){.guide-lang{grid-template-columns:1fr}.guide-books{grid-template-columns:1fr 1fr}}
+/* 조각 서랍: 비어 있을 때 안내 문구를 보이게 */
+html[data-skin=wall] .sticker-drawer .drawer-empty{display:block;grid-column:1/-1;margin:4px 0;font-size:12px;line-height:1.6;color:#777}

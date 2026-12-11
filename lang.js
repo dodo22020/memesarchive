@@ -1,6 +1,9 @@
-// English interface for 3안 (the archive wall). The page keeps one structure for
-// every design; when 3안 is on, visible interface text is swapped to English as it
-// appears. Hashtags and meme content stay as they are.
+// Interface language for 3안 (the archive wall): English (default) or Korean.
+// The page itself is written in Korean, with a few English-only labels.
+// English: Korean interface text is swapped to English as it appears (DICT).
+// Korean:  the English-only labels are swapped to Korean (KO), font = Noto Sans KR.
+// Switching restores what was swapped before, so it works live without a reload.
+// Hashtags and meme content stay as they are.
 const DICT = {
   // header / home
   'About': 'About',
@@ -63,27 +66,87 @@ const PATTERNS = [
   [/^조각 (\d+)개$/, '$1 pieces'], [/^(\d+)개 진열$/, '$1 on display'], [/^(\d+) \/ 4장$/, '$1 / 4'], [/^(\d+) \/ 4장 선택$/, '$1 / 4 picked'],
   [/^‘(.+)’ (\d+)장$/, '‘$1’ $2 memes'], [/^스티커는 (\d+)개까지예요\.$/, 'Up to $1 stickers.'], [/^스티커는 한 번에 (\d+)개까지 붙일 수 있어요\.$/, 'Up to $1 stickers at a time.'],
 ];
+
+// English-only labels (in index.html, the screensaver, etc.) → Korean.
+const KO = {
+  'Finder': '찾기', 'Maker': '만들기', 'Community': '커뮤니티', 'About': '소개',
+  'an interactive archive of': '짤', 'memes,': '개를 모은', 'the digital situational language': '디지털 상황언어 인터랙티브 아카이브',
+  'Find your Meme →': '내 짤 찾기 →', 'Make your own →': '나만의 짤 만들기 →', 'Community →': '커뮤니티 →',
+  'Search...': '검색...', 'GO!': '찾기', 'categorieS': '분류', 'tags': '태그',
+  '( Finder )': '( 찾기 )', '( Maker )': '( 만들기 )', '( Community )': '( 커뮤니티 )',
+  'This project picks, combines and re-speaks ‘jjal’ — the images people talk in.': '이미지로 말하는 사람들의 언어, ‘짤’을 고르고 조합해 다시 말해 보는 프로젝트입니다.',
+  'What’s your situation today?': '오늘 당신의 상황은?', 'Is this meme you today?': '이 짤, 오늘의 나?', 'Still there?': '아직 거기 있나요?',
+  'A meme instead of words.': '말 대신 짤 하나.', 'Same meme, different reply.': '같은 짤, 다른 대답.', 'How was today?': '오늘 하루 어땠나요?',
+  'The same image says something different depending on who sends it.': '같은 이미지도 누가 보내느냐에 따라 다른 말이 됩니다.',
+};
+const KO_PATTERNS = [[/^Loading… \((\d+)\)$/, '더 보기 ($1)']];
+const LANGS = { en: { dict: DICT, patterns: PATTERNS }, ko: { dict: KO, patterns: KO_PATTERNS } };
+const LANG_KEY = 'jjal-lang';
+let active = null, observer = null;
+const swappedText = new Map(); // text node -> { orig, now }
+const swappedAttr = new Map(); // element -> { [attr]: { orig, now } }
+
 function tr(value) {
+  if (!active) return null;
   const t = value.trim(); if (!t) return null;
-  if (Object.prototype.hasOwnProperty.call(DICT, t)) return value.replace(t, DICT[t]);
-  for (const [re, rep] of PATTERNS) if (re.test(t)) return value.replace(t, t.replace(re, rep));
+  if (Object.prototype.hasOwnProperty.call(active.dict, t)) return value.replace(t, active.dict[t]);
+  for (const [re, rep] of active.patterns) if (re.test(t)) return value.replace(t, t.replace(re, rep));
   return null;
 }
-function fixText(node) { const v = tr(node.nodeValue); if (v !== null && v !== node.nodeValue) node.nodeValue = v; }
+function fixText(node) {
+  const cur = node.nodeValue, v = tr(cur); if (v === null || v === cur) return;
+  const rec = swappedText.get(node);
+  swappedText.set(node, { orig: rec && rec.now === cur ? rec.orig : cur, now: v });
+  node.nodeValue = v;
+}
+function fixAttr(el, a) {
+  const cur = el.getAttribute?.(a); if (!cur) return;
+  const v = tr(cur); if (v === null || v === cur) return;
+  const recs = swappedAttr.get(el) || {}; const rec = recs[a];
+  recs[a] = { orig: rec && rec.now === cur ? rec.orig : cur, now: v }; swappedAttr.set(el, recs);
+  el.setAttribute(a, v);
+}
+const ATTRS = ['placeholder', 'title', 'aria-label', 'data-label'];
 function walk(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) fixText(n);
   const els = root.querySelectorAll ? [root, ...root.querySelectorAll('[placeholder],[title],[aria-label],[data-label]')] : [];
-  for (const el of els) for (const a of ['placeholder', 'title', 'aria-label', 'data-label']) { const cur = el.getAttribute?.(a); if (cur) { const v = tr(cur); if (v !== null) el.setAttribute(a, v); } }
+  for (const el of els) for (const a of ATTRS) fixAttr(el, a);
 }
-export function startEnglish() {
-  document.documentElement.lang = 'en';
+function restore() {
+  for (const [node, { orig, now }] of swappedText) if (node.isConnected && node.nodeValue === now) node.nodeValue = orig;
+  for (const [el, recs] of swappedAttr) if (el.isConnected) for (const [a, { orig, now }] of Object.entries(recs)) if (el.getAttribute(a) === now) el.setAttribute(a, orig);
+  swappedText.clear(); swappedAttr.clear();
+}
+
+export function savedLanguage() { try { return localStorage.getItem(LANG_KEY) === 'ko' ? 'ko' : 'en'; } catch { return 'en'; } }
+
+/** Switch the interface language live ('en' | 'ko'). */
+export function setLanguage(lang) {
+  lang = lang === 'ko' ? 'ko' : 'en';
+  observer?.disconnect(); observer = null; restore();
+  active = LANGS[lang];
+  document.documentElement.lang = lang; document.documentElement.dataset.lang = lang;
   walk(document.body);
-  new MutationObserver(list => {
+  observer = new MutationObserver(list => {
     for (const m of list) {
       if (m.type === 'characterData') fixText(m.target);
-      else if (m.type === 'attributes') { const v = tr(m.target.getAttribute(m.attributeName) || ''); if (v !== null && v !== m.target.getAttribute(m.attributeName)) m.target.setAttribute(m.attributeName, v); }
+      else if (m.type === 'attributes') fixAttr(m.target, m.attributeName);
       else m.addedNodes.forEach(n => { if (n.nodeType === 3) fixText(n); else if (n.nodeType === 1) walk(n); });
     }
-  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'data-label'] });
+  });
+  observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+  try { localStorage.setItem(LANG_KEY, lang); } catch { /* storage blocked */ }
+}
+export function startEnglish() { setLanguage('en'); }
+
+/** EN / 한글 switch (fixed in the corner, on every screen). */
+export function initLanguageSwitch() {
+  if (document.getElementById('lang-switch')) return;
+  const box = document.createElement('div');
+  box.id = 'lang-switch'; box.className = 'lang-switch'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Language · 언어');
+  box.innerHTML = '<button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-set-lang="ko" aria-pressed="false" lang="ko">한글</button>';
+  box.addEventListener('click', e => { const b = e.target.closest('[data-set-lang]'); if (b) setLanguage(b.dataset.setLang); });
+  document.body.appendChild(box);
 }
