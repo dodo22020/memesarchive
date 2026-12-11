@@ -124,6 +124,7 @@ export function savedLanguage() { try { return localStorage.getItem(LANG_KEY) ==
 /** Switch the interface language live ('en' | 'ko'). */
 export function setLanguage(lang) {
   lang = lang === 'ko' ? 'ko' : 'en';
+  if (observer && active === LANGS[lang]) return; // already on: nothing to redo (avoids flicker)
   observer?.disconnect(); observer = null; restore();
   active = LANGS[lang];
   document.documentElement.lang = lang; document.documentElement.dataset.lang = lang;
@@ -141,14 +142,11 @@ export function setLanguage(lang) {
 }
 export function startEnglish() { setLanguage('en'); }
 
-/** EN / 한글 switch (fixed in the corner, on every screen). */
+/** Language buttons ( KOR / ENG ) on the start page. Switches on press; a keyboard
+ *  "click" (detail 0) also works. Nothing re-renders when the language is already on. */
 export function initLanguageSwitch() {
-  if (document.getElementById('lang-switch')) return;
-  const box = document.createElement('div');
-  box.id = 'lang-switch'; box.className = 'lang-switch'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Language · 언어');
-  box.innerHTML = '<button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-set-lang="ko" aria-pressed="false" lang="ko">한글</button>';
-  document.addEventListener('click', e => { const b = e.target.closest('[data-set-lang]'); if (b) { e.stopPropagation(); setLanguage(b.dataset.setLang); } }, true);
-  // Pressing is enough (the press itself can shift the home grid, so the click may land elsewhere).
+  if (initLanguageSwitch.done) return; initLanguageSwitch.done = true;
+  document.getElementById('lang-switch')?.remove();
   document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-set-lang]'); if (b) setLanguage(b.dataset.setLang); }, true);
-  document.body.appendChild(box);
+  document.addEventListener('click', e => { const b = e.target.closest('[data-set-lang]'); if (!b) return; e.stopPropagation(); if (e.detail === 0) setLanguage(b.dataset.setLang); }, true);
 }

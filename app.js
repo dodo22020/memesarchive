@@ -340,7 +340,7 @@ function renderDrawer(){
   const list=lists[sticker.drawer];
   $('sticker-count').textContent=library.loaded?`조각 ${library.stickers.length}개`:'불러오는 중';
   const empty={picked:state.items.length?'담은 짤에서 오린 조각이 아직 없어요. ‘전체’에서 골라보세요.':'짤을 담으면 그 짤에서 오린 조각이 여기에 모여요. ‘전체’에서도 고를 수 있어요.',all:'stickers 폴더에 조각이 없어요. (안내: dist/stickers/README.txt)',mine:'‘내 이미지 추가’로 올린 사진을 네모난 사진 스티커로 붙일 수 있어요. (자동으로 오려지지는 않아요)'}[sticker.drawer];
-  $('sticker-drawer').innerHTML=list.length?list.map(s=>{const k=knownPiece(s.id);return `<button class="sticker-option ${k?.kind==='scene'?'is-scene':''}" data-add-sticker="${escape(s.id)}" aria-label="${k?.kind==='scene'?'배경으로 깔기':'스티커 붙이기'}"><span class="sticker-art"><img src="${escape(k?.path||s.path)}" alt="" decoding="async"></span>${s.photo?'<em>사진</em>':''}</button>`;}).join(''):`<p class="drawer-empty">${empty}</p>`;
+  $('sticker-drawer').innerHTML=list.length?list.map(s=>{const k=knownPiece(s.id);return `<button class="sticker-option ${k?.kind==='scene'?'is-scene':''}" data-add-sticker="${escape(s.id)}" aria-label="${k?.kind==='scene'?'배경으로 깔기':'스티커 붙이기'}"><img class="sticker-img" src="${escape(k?.path||s.path)}" alt="" width="120" height="120">${s.photo?'<em>사진</em>':''}</button>`;}).join(''):`<p class="drawer-empty">${empty}</p>`;
   markPickedPiece();analyzePieces(list.filter(s=>!s.photo&&!knownPiece(s.id)));
 }
 // Classify pieces a few at a time so the drawer can mark backgrounds and show keyed cut-outs.

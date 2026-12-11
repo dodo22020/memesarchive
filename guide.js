@@ -18,7 +18,7 @@ const COPY = {
       ['( 만들기 )', '담은 짤로 나만의 짤을 만듭니다. 배경을 고르고, 짤에서 오린 조각(스티커)을 붙여 크기 · 회전 · 좌우 반전을 바꾼 뒤, 문구를 넣고 ( 완성 )을 누릅니다.'],
       ['내가 가져가기 → 저장하기', '완성 화면에서 ‘내가 가져가기’를 고르고 ‘저장하기’를 누르면 QR 코드가 나타납니다. 휴대폰 카메라로 찍으면 만든 짤을 저장할 수 있습니다. 휴대폰이 아이맥과 같은 와이파이에 연결되어 있어야 합니다.'],
       ['( 커뮤니티 )', '‘만든 것들’ 또는 ‘원본’에서 짤을 골라 게시판에 붙이고, 끌어서 원하는 자리로 옮깁니다. 다른 관람객이 붙인 짤도 볼 수 있습니다.'],
-      ['EN / 한글', '화면 오른쪽 아래 버튼으로 영어와 한글을 바꿀 수 있습니다.'],
+      ['KOR / ENG', '첫 화면의 ( KOR / ENG ) 버튼으로 한글과 영어를 바꿀 수 있습니다.'],
     ],
     start: '화면을 누르면 시작합니다',
   },
@@ -35,7 +35,7 @@ const COPY = {
       ['( Maker )', 'Make your own meme from the ones you picked. Choose a background, add pieces (stickers) cut from memes, change size, rotation and flip, add a caption and press ( Done ).'],
       ['Keep it → Save', 'On the finished screen, choose Keep it and press Save — a QR code appears. Scan it with your phone camera to save your meme. Your phone must be on the same Wi‑Fi as this iMac.'],
       ['( Community )', 'Pick a meme from ‘Made here’ or ‘Originals’, post it on the board and drag it anywhere. You can see memes other visitors posted, too.'],
-      ['EN / 한글', 'Switch between English and Korean with the button at the bottom right.'],
+      ['KOR / ENG', 'Switch between Korean and English with ( KOR / ENG ) on the start page.'],
     ],
     start: 'Tap anywhere to start',
   },
@@ -68,7 +68,7 @@ export function initGuide() {
   el.id = 'guide-layer'; el.className = 'guide-layer'; el.hidden = true;
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'How to use · 이용 방법');
   el.setAttribute('translate', 'no');
-  el.innerHTML = `<div class="guide-inner"><p class="guide-top"><b>MEME</b><span></span><b>( guide )</b></p>${block('ko')}${block('en')}</div>`;
+  el.innerHTML = `<div class="guide-inner"><p class="guide-top"><b>MEME</b><span></span><b class="guide-langs">( <button type="button" data-set-lang="ko" aria-pressed="false" lang="ko">KOR</button> / <button type="button" data-set-lang="en" aria-pressed="false" lang="en">ENG</button> )</b></p>${block('ko')}${block('en')}</div>`;
   document.body.appendChild(el);
   let shownAt = 0;
   const show = () => { el.hidden = false; shownAt = Date.now(); el.scrollTop = 0; document.documentElement.classList.add('guide-on'); };
