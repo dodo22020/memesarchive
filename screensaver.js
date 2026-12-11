@@ -28,7 +28,7 @@ const shuffle = list => { for (let i = list.length - 1; i > 0; i--) { const j = 
 const MENU = '<nav class="saver-menu"><span>( Finder )</span><span>( Maker )</span><span>( Community )</span></nav>';
 const PILLS = ['.home-pill.is-find', '.home-pill.is-make', '.home-pill.is-board'];
 
-export function initScreensaver({ onWake = () => {}, onStart = () => {} } = {}) {
+export function initScreensaver({ onWake = () => {}, onStart = () => {}, onEnd = () => {}, holdMove = () => false } = {}) {
   const layer = document.getElementById('saver-layer');
   if (!layer) return { stop() {} };
   const param = Number(new URLSearchParams(location.search).get('idle')) || Number((location.hash.match(/idle-(\d+)/) || [])[1]);
@@ -134,6 +134,8 @@ export function initScreensaver({ onWake = () => {}, onStart = () => {} } = {}) 
       end.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T(500), fill: 'forwards' });
       end.querySelector('.saver-menu').animate([{ opacity: 0 }, { opacity: 1 }], { duration: T(1600), delay: T(600), easing: 'ease-out', fill: 'backwards' });
       later(() => stack.replaceChildren(), T(520));
+      // 5 seconds after the three words are fully in: the how-to guide comes up and stays.
+      later(() => onEnd(), T(500) + T(2200) + 5000);
     }, t);
   }
 
@@ -182,7 +184,11 @@ export function initScreensaver({ onWake = () => {}, onStart = () => {} } = {}) 
   }
 
   function arm() { clearTimeout(idleTimer); idleTimer = setTimeout(start, IDLE_MS); }
-  function activity() { if (active) wake(); else if (!leaving) arm(); }
+  function activity(e) {
+    // While the guide is up, only a press / key / touch starts the site (moving the mouse does not).
+    if (active && e && (e.type === 'pointermove' || e.type === 'wheel') && holdMove()) return;
+    if (active) wake(); else if (!leaving) arm();
+  }
 
   for (const type of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart']) {
     addEventListener(type, activity, { passive: true, capture: true });

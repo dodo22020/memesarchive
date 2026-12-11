@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000080"><meta name="description" content="상황에 맞는 짤을 찾고, 짤에서 오린 스티커로 새 짤을 만드는 졸업전시 프로토타입."><meta name="jjaljip-api-base" content=""><title>짤집</title><link rel="icon" href="data:,"><link rel="preload" href="./fonts/NotoSansKR-Regular-sub.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="./fonts/NotoSansKR-Bold-sub.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="./style.css?v=1211c"><link rel="stylesheet" href="./skin-nekos.css" id="skin-nekos" media="not all"><link rel="stylesheet" href="./skin-flyer.css" id="skin-flyer" media="not all"><link rel="stylesheet" href="./skin-wall.css?v=1211c" id="skin-wall" media="not all"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000080"><meta name="description" content="상황에 맞는 짤을 찾고, 짤에서 오린 스티커로 새 짤을 만드는 졸업전시 프로토타입."><meta name="jjaljip-api-base" content=""><title>짤집</title><link rel="icon" href="data:,"><link rel="preload" href="./fonts/NotoSansKR-Regular-sub.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="./fonts/NotoSansKR-Bold-sub.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="./style.css?v=1211e"><link rel="stylesheet" href="./skin-nekos.css" id="skin-nekos" media="not all"><link rel="stylesheet" href="./skin-flyer.css" id="skin-flyer" media="not all"><link rel="stylesheet" href="./skin-wall.css?v=1211e" id="skin-wall" media="not all"></head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <div id="boot-warning" class="boot-warning" role="alert"><p>이 파일을 더블클릭해 열면(<code>file://</code>) 화면이 동작하지 않습니다.</p><p>「짤집 실행 (Mac).command」 또는 「짤집 실행 (Windows).bat」을 실행한 뒤 http://localhost:8080 으로 접속하세요.</p></div>
@@ -16,7 +16,7 @@
   <div class="home-center">
     <h1 id="home-title" class="home-title">an interactive archive of <span class="home-count"><b id="home-count">0</b></span> memes,<br>the digital situational language</h1>
     <p class="home-sub">디지털 상황언어 ‘짤’과 그 활용에 관한 연구</p>
-    <div class="home-actions"><button class="home-pill is-find" data-action="finder">Find your Meme →</button><button class="home-pill is-make" data-action="maker">Make your own →</button><button class="home-pill is-board" data-action="community">Community →</button><div class="home-pill is-lang" role="group" aria-label="Language · 언어"><span aria-hidden="true">(</span><button type="button" data-set-lang="ko" aria-pressed="false" lang="ko">KOR</button><span aria-hidden="true">/</span><button type="button" data-set-lang="en" aria-pressed="false" lang="en">ENG</button><span aria-hidden="true">)</span></div></div>
+    <div class="home-actions"><button class="home-pill is-find" data-action="finder">Find your Meme →</button><button class="home-pill is-make" data-action="maker">Make your own →</button><button class="home-pill is-board" data-action="community">Community →</button><button type="button" class="home-pill is-lang" data-toggle-lang aria-label="언어 바꾸기 · Change language"><span aria-hidden="true">(</span> <span data-l="ko">KOR</span> <span aria-hidden="true">/</span> <span data-l="en">ENG</span> <span aria-hidden="true">)</span></button></div>
   </div>
 </section>
 
@@ -136,5 +136,5 @@
   <p class="about-body">이미지로 소통하는 사람들에게서 시작되었습니다. 소통을 위해 고른 이미지는 또 다른 대화의 재료가 됩니다. Finder에서는 지금의 상황에 어울리는 표현을 고르고, Maker에서는 기존 이미지를 조합해 나의 상황에 맞는 표현을 찾아갑니다. 같은 이미지도 누가, 언제, 누구에게 보내느냐에 따라 다른 말이 됩니다. 지금 내가 보내는 이미지는 어떤 상황과 어떤 상대, 그리고 어떤 나를 담고 있나요?</p>
 </div></dialog>
 
-<div id="toast" class="toast" role="status" hidden></div><div id="popup-layer" class="popup-layer"></div><div id="saver-layer" class="saver-layer" aria-hidden="true" hidden></div><script type="module" src="./app.js?v=1211c"></script>
+<div id="toast" class="toast" role="status" hidden></div><div id="popup-layer" class="popup-layer"></div><div id="saver-layer" class="saver-layer" aria-hidden="true" hidden></div><script type="module" src="./app.js?v=1211e"></script>
 </body></html>

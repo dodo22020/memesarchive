@@ -94,12 +94,14 @@ function tr(value) {
   return null;
 }
 function fixText(node) {
+  if (node.parentElement?.closest('[data-no-translate]')) return;
   const cur = node.nodeValue, v = tr(cur); if (v === null || v === cur) return;
   const rec = swappedText.get(node);
   swappedText.set(node, { orig: rec && rec.now === cur ? rec.orig : cur, now: v });
   node.nodeValue = v;
 }
 function fixAttr(el, a) {
+  if (el.closest?.('[data-no-translate]')) return;
   const cur = el.getAttribute?.(a); if (!cur) return;
   const v = tr(cur); if (v === null || v === cur) return;
   const recs = swappedAttr.get(el) || {}; const rec = recs[a];
@@ -138,15 +140,20 @@ export function setLanguage(lang) {
   });
   observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+  document.querySelectorAll('[data-toggle-lang]').forEach(b => { b.dataset.cur = lang; });
   try { localStorage.setItem(LANG_KEY, lang); } catch { /* storage blocked */ }
 }
 export function startEnglish() { setLanguage('en'); }
 
-/** Language buttons ( KOR / ENG ) on the start page. Switches on press; a keyboard
- *  "click" (detail 0) also works. Nothing re-renders when the language is already on. */
+/** One toggle button ( KOR / ENG ): each click switches to the other language.
+ *  Nothing changes on press, only on click, so the button never moves under the pointer. */
 export function initLanguageSwitch() {
   if (initLanguageSwitch.done) return; initLanguageSwitch.done = true;
   document.getElementById('lang-switch')?.remove();
-  document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-set-lang]'); if (b) setLanguage(b.dataset.setLang); }, true);
-  document.addEventListener('click', e => { const b = e.target.closest('[data-set-lang]'); if (!b) return; e.stopPropagation(); if (e.detail === 0) setLanguage(b.dataset.setLang); }, true);
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-toggle-lang],[data-set-lang]'); if (!t) return;
+    e.stopPropagation(); e.preventDefault();
+    const cur = document.documentElement.dataset.lang === 'ko' ? 'ko' : 'en';
+    setLanguage(t.hasAttribute('data-toggle-lang') ? (cur === 'ko' ? 'en' : 'ko') : t.dataset.setLang);
+  }, true);
 }
