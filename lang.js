@@ -147,6 +147,8 @@ export function initLanguageSwitch() {
   const box = document.createElement('div');
   box.id = 'lang-switch'; box.className = 'lang-switch'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Language · 언어');
   box.innerHTML = '<button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-set-lang="ko" aria-pressed="false" lang="ko">한글</button>';
-  box.addEventListener('click', e => { const b = e.target.closest('[data-set-lang]'); if (b) setLanguage(b.dataset.setLang); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-set-lang]'); if (b) { e.stopPropagation(); setLanguage(b.dataset.setLang); } }, true);
+  // Pressing is enough (the press itself can shift the home grid, so the click may land elsewhere).
+  document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-set-lang]'); if (b) setLanguage(b.dataset.setLang); }, true);
   document.body.appendChild(box);
 }

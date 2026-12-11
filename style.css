@@ -1091,3 +1091,21 @@ html.guide-on .popup-layer{display:none}
 @media (max-width:900px){.guide-lang{grid-template-columns:1fr}.guide-books{grid-template-columns:1fr 1fr}}
 /* 조각 서랍: 비어 있을 때 안내 문구를 보이게 */
 html[data-skin=wall] .sticker-drawer .drawer-empty{display:block;grid-column:1/-1;margin:4px 0;font-size:12px;line-height:1.6;color:#777}
+
+/* ===== Safari: 조각 서랍 이미지가 보이도록 고정 비율 상자 (2026-12) ===== */
+.sticker-drawer .sticker-option{display:block}
+.sticker-drawer .sticker-art{display:block;position:relative;width:100%;height:0;padding-bottom:100%;aspect-ratio:auto;overflow:hidden}
+.sticker-drawer .sticker-art img,html[data-skin=wall] .sticker-drawer .sticker-art img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;object-fit:contain}
+/* ===== 첫 화면 언어 버튼 ( KOR / ENG ) — Maker 아래 ===== */
+html[data-skin=wall] .home-pill.is-lang{grid-column:-6 / span 4;grid-row:6;font:300 46px/1 var(--w-sans);letter-spacing:-.04em;color:var(--w-pt);gap:.18em;cursor:default}
+html[data-skin=wall] .home-pill.is-lang::before{content:none}
+html[data-skin=wall] .home-pill.is-lang span{color:var(--w-pt);-webkit-text-fill-color:var(--w-pt)}
+html[data-skin=wall] .home-pill.is-lang button,html[data-skin=wall] .home-pill.is-lang button:hover{all:unset;cursor:pointer;font:inherit;letter-spacing:inherit;color:var(--w-mute,#9a9a9a);-webkit-text-fill-color:var(--w-mute,#9a9a9a);padding:0 .08em}
+html[data-skin=wall] .home-pill.is-lang button[aria-pressed=true]{color:var(--w-pt);-webkit-text-fill-color:var(--w-pt)}
+html[data-skin=wall] .home-pill.is-lang button:hover{color:var(--w-ink);-webkit-text-fill-color:var(--w-ink)}
+html[data-skin=wall] .home-pill.is-lang button:focus-visible{outline:2px solid var(--w-pt);outline-offset:4px}
+@media (max-width:900px){html[data-skin=wall] .home-pill.is-lang{grid-column:1 / -1;grid-row:10;font-size:40px}}
+/* 오른쪽 아래 언어 버튼도 크게 */
+.lang-switch{right:20px;bottom:18px;gap:10px;padding:10px 16px;font-size:18px}
+.lang-switch button,.lang-switch button:hover{padding:2px 4px}
+html[data-skin=wall] .home-pill.is-lang,html[data-skin=wall] .home-pill.is-lang button{pointer-events:auto;position:relative;z-index:2}
